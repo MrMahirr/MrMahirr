@@ -60,6 +60,12 @@ Merhaba, ben Yunus Emre. Fikri alır, uçtan uca çalışan bir ürüne dönüş
 
 </details>
 
+## Bir yıl, bir şehir olsaydı?
+
+<img src="./assets/contributions.svg" width="100%" alt="Son bir yıldaki GitHub katkılarım izometrik bir şehir olarak: her bina bir gün, yükseklik katkı sayısı.">
+
+<sub>Her bina bir gün. Şehir her sabah kendini yeniden çiziyor.</sub>
+
 ## Nasıl çalışırım?
 
 1. **Önce plan.** Veri modelini, akışları ve sınırları koddan önce çizerim.
