@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-labelledby="stk-title stk-desc">
+  <title id="stk-title">Teknoloji Yığını — Yunus Emre Mahir</title>
+  <desc id="stk-desc">Zıt yönlerde kesintisiz akan iki şerit halinde teknoloji etiketleri. Üst şerit: Java, Spring Boot, NestJS, Node.js, Python, Kafka, Redis, PostgreSQL. Alt şerit: TypeScript, Next.js, React, React Native, Tailwind, Docker, Kubernetes, Socket.io.</desc>
+
+  <style>
+    .stk-pill {
+      fill: #0f1428;
+      stroke: rgba(140, 160, 255, 0.34);
+      stroke-width: 1.25;
+    }
+    .stk-label {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      fill: #e9ecff;
+      text-anchor: middle;
+      letter-spacing: 0.015em;
+    }
+    .stk-badge-cyan {
+      fill: #62f0ff;
+      fill-opacity: 0.11;
+      stroke: #62f0ff;
+      stroke-opacity: 0.48;
+      stroke-width: 1.2;
+    }
+    .stk-badge-violet {
+      fill: #9a86ff;
+      fill-opacity: 0.12;
+      stroke: #9a86ff;
+      stroke-opacity: 0.50;
+      stroke-width: 1.2;
+    }
+    .stk-badge-amber {
+      fill: #ffb648;
+      fill-opacity: 0.11;
+      stroke: #ffb648;
+      stroke-opacity: 0.48;
+      stroke-width: 1.2;
+    }
+
+    .stk-track-1 {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      transform: translateX(0px);
+      animation: stk-marquee-left 30s linear 0s infinite;
+    }
+    .stk-track-2 {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      transform: translateX(-2248px);
+      animation: stk-marquee-right 36s linear 0s infinite;
+    }
+    .stk-sweep {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      transform: translateX(-340px);
+      opacity: 0;
+      animation: stk-light-sweep 12s ease-in-out 0s infinite;
+    }
+
+    @keyframes stk-marquee-left {
+      0%   { transform: translateX(0px); }
+      100% { transform: translateX(-1984px); }
+    }
+    @keyframes stk-marquee-right {
+      0%   { transform: translateX(-2248px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes stk-light-sweep {
+      0%   { transform: translateX(-340px); opacity: 0; }
+      6%   { transform: translateX(-300px); opacity: 0; }
+      12%  { opacity: 1; }
+      30%  { opacity: 1; }
+      36%  { transform: translateX(1340px); opacity: 0; }
+      100% { transform: translateX(-340px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stk-track-1,
+      .stk-track-2,
+      .stk-sweep {
+        animation: none !important;
+      }
+      .stk-track-1 {
+        transform: translateX(0px) !important;
+      }
+      .stk-track-2 {
+        transform: translateX(-2248px) !important;
+      }
+      .stk-sweep {
+        opacity: 0 !important;
+        display: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="stk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05060d"/>
+      <stop offset="55%" stop-color="#060814"/>
+      <stop offset="100%" stop-color="#080a1c"/>
+    </linearGradient>
+
+    <radialGradient id="stk-ambient-left" cx="18%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0.065"/>
+      <stop offset="100%" stop-color="#05060d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="stk-ambient-right" cx="82%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080a1c" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="stk-grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#8ca0ff" fill-opacity="0.24"/>
+    </pattern>
+
+    <radialGradient id="stk-grid-fade" cx="600" cy="100" r="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="stk-grid-mask">
+      <rect x="0" y="0" width="1200" height="200" fill="url(#stk-grid-fade)"/>
+    </mask>
+
+    <linearGradient id="stk-edge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="3.5%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="7.5%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="11.5%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="88.5%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="92.5%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="96.5%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <mask id="stk-edge-mask">
+      <rect x="0" y="0" width="1200" height="200" fill="url(#stk-edge-grad)"/>
+    </mask>
+
+    <clipPath id="stk-panel-clip">
+      <rect x="1.5" y="1.5" width="1197" height="197" rx="20.5"/>
+    </clipPath>
+
+    <linearGradient id="stk-sweep-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#62f0ff" stop-opacity="0.06"/>
+      <stop offset="50%" stop-color="#e9ecff" stop-opacity="0.16"/>
+      <stop offset="72%" stop-color="#9a86ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#9a86ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="stk-sweep-core" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e9ecff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e9ecff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e9ecff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="198.5" rx="21.25" fill="url(#stk-bg)" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="1197" height="197" rx="20.5" fill="url(#stk-ambient-left)"/>
+  <rect x="1.5" y="1.5" width="1197" height="197" rx="20.5" fill="url(#stk-ambient-right)"/>
+  <rect x="1.5" y="1.5" width="1197" height="197" rx="20.5" fill="url(#stk-grid-dots)" mask="url(#stk-grid-mask)"/>
+
+  <g fill="none" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.25" stroke-linecap="square">
+    <path d="M 18 30 L 18 18 L 30 18"/>
+    <path d="M 1170 18 L 1182 18 L 1182 30"/>
+    <path d="M 18 170 L 18 182 L 30 182"/>
+    <path d="M 1170 182 L 1182 182 L 1182 170"/>
+  </g>
+
+  <g clip-path="url(#stk-panel-clip)">
+    <g mask="url(#stk-edge-mask)">
+      <g stroke="#8ca0ff" stroke-opacity="0.11" stroke-width="1" stroke-dasharray="4 8">
+        <line x1="0" y1="61" x2="1200" y2="61"/>
+        <line x1="0" y1="139" x2="1200" y2="139"/>
+      </g>
+
+      <g transform="translate(-40, 32)">
+        <g class="stk-track-1">
+          <g>
+            <g transform="translate(0, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="172.75" height="56.75" rx="28.375"/>
+              <rect x="74" y="0.5" width="26" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <polygon points="29,20.5 37.5,29 29,37.5 20.5,29" fill="none" stroke="#ffb648" stroke-width="1.6" stroke-linejoin="round"/>
+              <polygon points="29,24.5 33.5,29 29,33.5 24.5,29" fill="#ffb648" fill-opacity="0.35" stroke="#ffb648" stroke-width="1.2" stroke-linejoin="round"/>
+              <text class="stk-label" x="102" y="37.5">Java</text>
+            </g>
+            <g transform="translate(196, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="308.75" height="56.75" rx="28.375"/>
+              <rect x="136" y="0.5" width="38" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <circle cx="29" cy="29" r="8" fill="none" stroke="#62f0ff" stroke-opacity="0.45" stroke-width="1.2"/>
+              <path d="M29 20V23.5M29 34.5V38M20 29H23.5M34.5 29H38" stroke="#62f0ff" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="29" cy="29" r="3" fill="#62f0ff"/>
+              <text class="stk-label" x="170" y="37.5">Spring Boot</text>
+            </g>
+            <g transform="translate(528, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="210.75" height="56.75" rx="28.375"/>
+              <rect x="90" y="0.5" width="32" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <polygon points="29,20.5 36.4,24.75 36.4,33.25 29,37.5 21.6,33.25 21.6,24.75" fill="none" stroke="#9a86ff" stroke-width="1.6" stroke-linejoin="round"/>
+              <polygon points="29,24.5 32.9,26.75 32.9,31.25 29,33.5 25.1,31.25 25.1,26.75" fill="#9a86ff" fill-opacity="0.35" stroke="#9a86ff" stroke-width="1.2" stroke-linejoin="round"/>
+              <text class="stk-label" x="121" y="37.5">NestJS</text>
+            </g>
+            <g transform="translate(762, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="220.75" height="56.75" rx="28.375"/>
+              <rect x="95" y="0.5" width="32" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M29 34.5V29M29 29L22.8 23.2M29 29L35.2 23.2" fill="none" stroke="#62f0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22.5" cy="22.8" r="2.2" fill="#62f0ff"/>
+              <circle cx="35.5" cy="22.8" r="2.2" fill="#62f0ff"/>
+              <circle cx="29" cy="36.2" r="2" fill="none" stroke="#62f0ff" stroke-width="1.5"/>
+              <text class="stk-label" x="126" y="37.5">Node.js</text>
+            </g>
+            <g transform="translate(1006, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="210.75" height="56.75" rx="28.375"/>
+              <rect x="90" y="0.5" width="32" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <path d="M22 28V22H31M36 30V36H27" fill="none" stroke="#ffb648" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="25.5" cy="25.5" r="1.8" fill="#ffb648"/>
+              <circle cx="32.5" cy="32.5" r="1.8" fill="#ffb648"/>
+              <text class="stk-label" x="121" y="37.5">Python</text>
+            </g>
+            <g transform="translate(1240, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="188.75" height="56.75" rx="28.375"/>
+              <rect x="81" y="0.5" width="28" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <path d="M21 23.5H31M21 29H33M21 34.5H29" stroke="#9a86ff" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="35" cy="23.5" r="1.8" fill="#9a86ff"/>
+              <circle cx="36.8" cy="29" r="1.8" fill="#9a86ff"/>
+              <circle cx="33" cy="34.5" r="1.8" fill="#9a86ff"/>
+              <text class="stk-label" x="110" y="37.5">Kafka</text>
+            </g>
+            <g transform="translate(1452, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="188.75" height="56.75" rx="28.375"/>
+              <rect x="81" y="0.5" width="28" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <rect x="20.5" y="24.5" width="17" height="9" rx="2" fill="none" stroke="#ffb648" stroke-width="1.55"/>
+              <line x1="26.2" y1="24.5" x2="26.2" y2="33.5" stroke="#ffb648" stroke-width="1.4"/>
+              <line x1="31.8" y1="24.5" x2="31.8" y2="33.5" stroke="#ffb648" stroke-width="1.4"/>
+              <rect x="27.2" y="26.2" width="3.6" height="5.6" rx="0.6" fill="#ffb648"/>
+              <text class="stk-label" x="110" y="37.5">Redis</text>
+            </g>
+            <g transform="translate(1664, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="296.75" height="56.75" rx="28.375"/>
+              <rect x="130" y="0.5" width="38" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <ellipse cx="29" cy="23" rx="7.5" ry="2.8" fill="#62f0ff" fill-opacity="0.2" stroke="#62f0ff" stroke-width="1.5"/>
+              <path d="M21.5 23V34.5C21.5 36.1 24.9 37.3 29 37.3C33.1 37.3 36.5 36.1 36.5 34.5V23" fill="none" stroke="#62f0ff" stroke-width="1.5"/>
+              <path d="M21.5 28.8C21.5 30.3 24.9 31.5 29 31.5C33.1 31.5 36.5 30.3 36.5 28.8" fill="none" stroke="#62f0ff" stroke-opacity="0.6" stroke-width="1.2"/>
+              <text class="stk-label" x="164" y="37.5">PostgreSQL</text>
+            </g>
+          </g>
+
+          <g transform="translate(1984, 0)">
+            <g transform="translate(0, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="172.75" height="56.75" rx="28.375"/>
+              <rect x="74" y="0.5" width="26" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <polygon points="29,20.5 37.5,29 29,37.5 20.5,29" fill="none" stroke="#ffb648" stroke-width="1.6" stroke-linejoin="round"/>
+              <polygon points="29,24.5 33.5,29 29,33.5 24.5,29" fill="#ffb648" fill-opacity="0.35" stroke="#ffb648" stroke-width="1.2" stroke-linejoin="round"/>
+              <text class="stk-label" x="102" y="37.5">Java</text>
+            </g>
+            <g transform="translate(196, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="308.75" height="56.75" rx="28.375"/>
+              <rect x="136" y="0.5" width="38" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <circle cx="29" cy="29" r="8" fill="none" stroke="#62f0ff" stroke-opacity="0.45" stroke-width="1.2"/>
+              <path d="M29 20V23.5M29 34.5V38M20 29H23.5M34.5 29H38" stroke="#62f0ff" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="29" cy="29" r="3" fill="#62f0ff"/>
+              <text class="stk-label" x="170" y="37.5">Spring Boot</text>
+            </g>
+            <g transform="translate(528, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="210.75" height="56.75" rx="28.375"/>
+              <rect x="90" y="0.5" width="32" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <polygon points="29,20.5 36.4,24.75 36.4,33.25 29,37.5 21.6,33.25 21.6,24.75" fill="none" stroke="#9a86ff" stroke-width="1.6" stroke-linejoin="round"/>
+              <polygon points="29,24.5 32.9,26.75 32.9,31.25 29,33.5 25.1,31.25 25.1,26.75" fill="#9a86ff" fill-opacity="0.35" stroke="#9a86ff" stroke-width="1.2" stroke-linejoin="round"/>
+              <text class="stk-label" x="121" y="37.5">NestJS</text>
+            </g>
+            <g transform="translate(762, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="220.75" height="56.75" rx="28.375"/>
+              <rect x="95" y="0.5" width="32" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M29 34.5V29M29 29L22.8 23.2M29 29L35.2 23.2" fill="none" stroke="#62f0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22.5" cy="22.8" r="2.2" fill="#62f0ff"/>
+              <circle cx="35.5" cy="22.8" r="2.2" fill="#62f0ff"/>
+              <circle cx="29" cy="36.2" r="2" fill="none" stroke="#62f0ff" stroke-width="1.5"/>
+              <text class="stk-label" x="126" y="37.5">Node.js</text>
+            </g>
+            <g transform="translate(1006, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="210.75" height="56.75" rx="28.375"/>
+              <rect x="90" y="0.5" width="32" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <path d="M22 28V22H31M36 30V36H27" fill="none" stroke="#ffb648" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="25.5" cy="25.5" r="1.8" fill="#ffb648"/>
+              <circle cx="32.5" cy="32.5" r="1.8" fill="#ffb648"/>
+              <text class="stk-label" x="121" y="37.5">Python</text>
+            </g>
+            <g transform="translate(1240, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="188.75" height="56.75" rx="28.375"/>
+              <rect x="81" y="0.5" width="28" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <path d="M21 23.5H31M21 29H33M21 34.5H29" stroke="#9a86ff" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="35" cy="23.5" r="1.8" fill="#9a86ff"/>
+              <circle cx="36.8" cy="29" r="1.8" fill="#9a86ff"/>
+              <circle cx="33" cy="34.5" r="1.8" fill="#9a86ff"/>
+              <text class="stk-label" x="110" y="37.5">Kafka</text>
+            </g>
+            <g transform="translate(1452, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="188.75" height="56.75" rx="28.375"/>
+              <rect x="81" y="0.5" width="28" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <rect x="20.5" y="24.5" width="17" height="9" rx="2" fill="none" stroke="#ffb648" stroke-width="1.55"/>
+              <line x1="26.2" y1="24.5" x2="26.2" y2="33.5" stroke="#ffb648" stroke-width="1.4"/>
+              <line x1="31.8" y1="24.5" x2="31.8" y2="33.5" stroke="#ffb648" stroke-width="1.4"/>
+              <rect x="27.2" y="26.2" width="3.6" height="5.6" rx="0.6" fill="#ffb648"/>
+              <text class="stk-label" x="110" y="37.5">Redis</text>
+            </g>
+            <g transform="translate(1664, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="296.75" height="56.75" rx="28.375"/>
+              <rect x="130" y="0.5" width="38" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <ellipse cx="29" cy="23" rx="7.5" ry="2.8" fill="#62f0ff" fill-opacity="0.2" stroke="#62f0ff" stroke-width="1.5"/>
+              <path d="M21.5 23V34.5C21.5 36.1 24.9 37.3 29 37.3C33.1 37.3 36.5 36.1 36.5 34.5V23" fill="none" stroke="#62f0ff" stroke-width="1.5"/>
+              <path d="M21.5 28.8C21.5 30.3 24.9 31.5 29 31.5C33.1 31.5 36.5 30.3 36.5 28.8" fill="none" stroke="#62f0ff" stroke-opacity="0.6" stroke-width="1.2"/>
+              <text class="stk-label" x="164" y="37.5">PostgreSQL</text>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <g transform="translate(-140, 110)">
+        <g class="stk-track-2">
+          <g>
+            <g transform="translate(0, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="296.75" height="56.75" rx="28.375"/>
+              <rect x="130" y="0.5" width="38" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <rect x="21" y="21" width="16" height="16" rx="3" fill="none" stroke="#9a86ff" stroke-width="1.6"/>
+              <path d="M25.5 25.5H32.5V29.5" fill="none" stroke="#9a86ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26.5" cy="32.5" r="2" fill="#9a86ff"/>
+              <text class="stk-label" x="164" y="37.5">TypeScript</text>
+            </g>
+            <g transform="translate(320, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="220.75" height="56.75" rx="28.375"/>
+              <rect x="95" y="0.5" width="32" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M22.5 22.5L29 29L22.5 35.5M28.5 22.5L35 29L28.5 35.5" fill="none" stroke="#62f0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="21" cy="29" r="1.4" fill="#62f0ff"/>
+              <text class="stk-label" x="126" y="37.5">Next.js</text>
+            </g>
+            <g transform="translate(564, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="188.75" height="56.75" rx="28.375"/>
+              <rect x="81" y="0.5" width="28" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <rect x="21.5" y="21.5" width="5.8" height="5.8" rx="1.4" fill="#ffb648"/>
+              <circle cx="33.5" cy="24.4" r="2.7" fill="none" stroke="#ffb648" stroke-width="1.5"/>
+              <circle cx="24.4" cy="33.5" r="2.7" fill="none" stroke="#ffb648" stroke-width="1.5"/>
+              <rect x="30.7" y="30.7" width="5.8" height="5.8" rx="1.4" fill="#ffb648" fill-opacity="0.4" stroke="#ffb648" stroke-width="1.2"/>
+              <text class="stk-label" x="110" y="37.5">React</text>
+            </g>
+            <g transform="translate(776, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="330.75" height="56.75" rx="28.375"/>
+              <rect x="147" y="0.5" width="38" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <rect x="23.2" y="20.5" width="11.6" height="17" rx="2.6" fill="none" stroke="#9a86ff" stroke-width="1.6"/>
+              <line x1="27" y1="23.8" x2="31" y2="23.8" stroke="#9a86ff" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="29" cy="33.8" r="1.5" fill="#9a86ff"/>
+              <text class="stk-label" x="181" y="37.5">React Native</text>
+            </g>
+            <g transform="translate(1130, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="254.75" height="56.75" rx="28.375"/>
+              <rect x="111" y="0.5" width="34" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M21 34L25.5 24M26.8 34L31.3 24M32.6 34L37.1 24" stroke="#62f0ff" stroke-width="1.9" stroke-linecap="round"/>
+              <text class="stk-label" x="143" y="37.5">Tailwind</text>
+            </g>
+            <g transform="translate(1408, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="210.75" height="56.75" rx="28.375"/>
+              <rect x="90" y="0.5" width="32" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <rect x="21.5" y="29.5" width="6" height="6" rx="1.2" fill="#ffb648" fill-opacity="0.35" stroke="#ffb648" stroke-width="1.4"/>
+              <rect x="30" y="29.5" width="6" height="6" rx="1.2" fill="#ffb648"/>
+              <rect x="21.5" y="21.5" width="6" height="6" rx="1.2" fill="#ffb648" fill-opacity="0.7" stroke="#ffb648" stroke-width="1.4"/>
+              <text class="stk-label" x="121" y="37.5">Docker</text>
+            </g>
+            <g transform="translate(1642, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="296.75" height="56.75" rx="28.375"/>
+              <rect x="130" y="0.5" width="38" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <rect x="23" y="23" width="12" height="12" rx="1.8" fill="none" stroke="#9a86ff" stroke-width="1.4" stroke-opacity="0.7"/>
+              <circle cx="23" cy="23" r="2" fill="#9a86ff"/>
+              <circle cx="35" cy="23" r="2" fill="#9a86ff"/>
+              <circle cx="23" cy="35" r="2" fill="#9a86ff"/>
+              <circle cx="35" cy="35" r="2" fill="#9a86ff"/>
+              <circle cx="29" cy="29" r="2" fill="#9a86ff"/>
+              <text class="stk-label" x="164" y="37.5">Kubernetes</text>
+            </g>
+            <g transform="translate(1962, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="262.75" height="56.75" rx="28.375"/>
+              <rect x="115" y="0.5" width="34" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M21 25.5H35.5M32.5 22.5L36 25.5L32.5 28.5" fill="none" stroke="#62f0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M37 32.5H22.5M25.5 29.5L22 32.5L25.5 35.5" fill="none" stroke="#62f0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text class="stk-label" x="147" y="37.5">Socket.io</text>
+            </g>
+          </g>
+
+          <g transform="translate(2248, 0)">
+            <g transform="translate(0, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="296.75" height="56.75" rx="28.375"/>
+              <rect x="130" y="0.5" width="38" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <rect x="21" y="21" width="16" height="16" rx="3" fill="none" stroke="#9a86ff" stroke-width="1.6"/>
+              <path d="M25.5 25.5H32.5V29.5" fill="none" stroke="#9a86ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26.5" cy="32.5" r="2" fill="#9a86ff"/>
+              <text class="stk-label" x="164" y="37.5">TypeScript</text>
+            </g>
+            <g transform="translate(320, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="220.75" height="56.75" rx="28.375"/>
+              <rect x="95" y="0.5" width="32" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M22.5 22.5L29 29L22.5 35.5M28.5 22.5L35 29L28.5 35.5" fill="none" stroke="#62f0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="21" cy="29" r="1.4" fill="#62f0ff"/>
+              <text class="stk-label" x="126" y="37.5">Next.js</text>
+            </g>
+            <g transform="translate(564, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="188.75" height="56.75" rx="28.375"/>
+              <rect x="81" y="0.5" width="28" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <rect x="21.5" y="21.5" width="5.8" height="5.8" rx="1.4" fill="#ffb648"/>
+              <circle cx="33.5" cy="24.4" r="2.7" fill="none" stroke="#ffb648" stroke-width="1.5"/>
+              <circle cx="24.4" cy="33.5" r="2.7" fill="none" stroke="#ffb648" stroke-width="1.5"/>
+              <rect x="30.7" y="30.7" width="5.8" height="5.8" rx="1.4" fill="#ffb648" fill-opacity="0.4" stroke="#ffb648" stroke-width="1.2"/>
+              <text class="stk-label" x="110" y="37.5">React</text>
+            </g>
+            <g transform="translate(776, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="330.75" height="56.75" rx="28.375"/>
+              <rect x="147" y="0.5" width="38" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <rect x="23.2" y="20.5" width="11.6" height="17" rx="2.6" fill="none" stroke="#9a86ff" stroke-width="1.6"/>
+              <line x1="27" y1="23.8" x2="31" y2="23.8" stroke="#9a86ff" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="29" cy="33.8" r="1.5" fill="#9a86ff"/>
+              <text class="stk-label" x="181" y="37.5">React Native</text>
+            </g>
+            <g transform="translate(1130, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="254.75" height="56.75" rx="28.375"/>
+              <rect x="111" y="0.5" width="34" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M21 34L25.5 24M26.8 34L31.3 24M32.6 34L37.1 24" stroke="#62f0ff" stroke-width="1.9" stroke-linecap="round"/>
+              <text class="stk-label" x="143" y="37.5">Tailwind</text>
+            </g>
+            <g transform="translate(1408, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="210.75" height="56.75" rx="28.375"/>
+              <rect x="90" y="0.5" width="32" height="2" rx="1" fill="#ffb648" fill-opacity="0.78"/>
+              <circle class="stk-badge-amber" cx="29" cy="29" r="18"/>
+              <rect x="21.5" y="29.5" width="6" height="6" rx="1.2" fill="#ffb648" fill-opacity="0.35" stroke="#ffb648" stroke-width="1.4"/>
+              <rect x="30" y="29.5" width="6" height="6" rx="1.2" fill="#ffb648"/>
+              <rect x="21.5" y="21.5" width="6" height="6" rx="1.2" fill="#ffb648" fill-opacity="0.7" stroke="#ffb648" stroke-width="1.4"/>
+              <text class="stk-label" x="121" y="37.5">Docker</text>
+            </g>
+            <g transform="translate(1642, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="296.75" height="56.75" rx="28.375"/>
+              <rect x="130" y="0.5" width="38" height="2" rx="1" fill="#9a86ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-violet" cx="29" cy="29" r="18"/>
+              <rect x="23" y="23" width="12" height="12" rx="1.8" fill="none" stroke="#9a86ff" stroke-width="1.4" stroke-opacity="0.7"/>
+              <circle cx="23" cy="23" r="2" fill="#9a86ff"/>
+              <circle cx="35" cy="23" r="2" fill="#9a86ff"/>
+              <circle cx="23" cy="35" r="2" fill="#9a86ff"/>
+              <circle cx="35" cy="35" r="2" fill="#9a86ff"/>
+              <circle cx="29" cy="29" r="2" fill="#9a86ff"/>
+              <text class="stk-label" x="164" y="37.5">Kubernetes</text>
+            </g>
+            <g transform="translate(1962, 0)">
+              <rect class="stk-pill" x="0.625" y="0.625" width="262.75" height="56.75" rx="28.375"/>
+              <rect x="115" y="0.5" width="34" height="2" rx="1" fill="#62f0ff" fill-opacity="0.78"/>
+              <circle class="stk-badge-cyan" cx="29" cy="29" r="18"/>
+              <path d="M21 25.5H35.5M32.5 22.5L36 25.5L32.5 28.5" fill="none" stroke="#62f0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M37 32.5H22.5M25.5 29.5L22 32.5L25.5 35.5" fill="none" stroke="#62f0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text class="stk-label" x="147" y="37.5">Socket.io</text>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <g class="stk-sweep">
+        <polygon points="80,0 320,0 240,200 0,200" fill="url(#stk-sweep-grad)"/>
+        <polygon points="184,0 216,0 136,200 104,200" fill="url(#stk-sweep-core)"/>
+      </g>
+    </g>
+  </g>
+</svg>

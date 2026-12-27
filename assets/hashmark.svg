@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hm-title hm-desc">
+  <title id="hm-title">Hashmark — Teknik borcun haritası</title>
+  <desc id="hm-desc">Sol tarafta 6 satırlık kod düzenleyicisi üzerinde camgöbeği bir tarama ışını yukarıdan aşağıya ilerleyerek TODO, FIXME ve HACK yorumlarını bulur ve kehribar renginde işaretler. Sağ tarafta Hashmark başlığı altında TODO, FIXME ve HACK satırları sırayla kayarak gelir ve yanlarındaki çubuklar uzar.</desc>
+  <style>
+    .hm-display {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+    }
+    .hm-mono {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    }
+    .hm-code {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 400;
+      fill: #9ba3c8;
+    }
+    .hm-code-lit {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 500;
+      fill: #ffb648;
+      opacity: 1;
+    }
+    .hm-line-hl {
+      fill: #ffb648;
+      fill-opacity: 0.12;
+      stroke: #ffb648;
+      stroke-opacity: 0.32;
+      stroke-width: 1;
+      opacity: 1;
+    }
+    .hm-marker-dot {
+      fill: #ffb648;
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hm-marker-ring {
+      fill: none;
+      stroke: #ffb648;
+      stroke-width: 2;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hm-beam {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: left top;
+    }
+    .hm-row {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+    .hm-bar {
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+    .hm-node-box {
+      fill: #0f1428;
+      stroke: rgba(140, 160, 255, 0.34);
+      stroke-width: 1.25;
+    }
+
+    /* Animated 9s seamless loop (0% == 100%, zero delay) */
+    .hm-beam {
+      animation: hm-sweep 9s linear 0s infinite;
+    }
+    .hm-hl-1, .hm-lit-1 {
+      animation: hm-light-1 9s ease-out 0s infinite;
+    }
+    .hm-hl-2, .hm-lit-2 {
+      animation: hm-light-2 9s ease-out 0s infinite;
+    }
+    .hm-hl-3, .hm-lit-3 {
+      animation: hm-light-3 9s ease-out 0s infinite;
+    }
+    .hm-md-1 {
+      animation: hm-pop-1 9s ease-out 0s infinite;
+    }
+    .hm-md-2 {
+      animation: hm-pop-2 9s ease-out 0s infinite;
+    }
+    .hm-md-3 {
+      animation: hm-pop-3 9s ease-out 0s infinite;
+    }
+    .hm-mr-1 {
+      animation: hm-ring-1 9s ease-out 0s infinite;
+    }
+    .hm-mr-2 {
+      animation: hm-ring-2 9s ease-out 0s infinite;
+    }
+    .hm-mr-3 {
+      animation: hm-ring-3 9s ease-out 0s infinite;
+    }
+    .hm-row-1 {
+      animation: hm-slide-1 9s ease-out 0s infinite;
+    }
+    .hm-row-2 {
+      animation: hm-slide-2 9s ease-out 0s infinite;
+    }
+    .hm-row-3 {
+      animation: hm-slide-3 9s ease-out 0s infinite;
+    }
+    .hm-bar-1 {
+      animation: hm-grow-1 9s ease-out 0s infinite;
+    }
+    .hm-bar-2 {
+      animation: hm-grow-2 9s ease-out 0s infinite;
+    }
+    .hm-bar-3 {
+      animation: hm-grow-3 9s ease-out 0s infinite;
+    }
+
+    @keyframes hm-sweep {
+      0%   { transform: translateY(0px);   opacity: 0; }
+      5%   { transform: translateY(0px);   opacity: 0; }
+      8%   { transform: translateY(12px);  opacity: 1; }
+      19%  { transform: translateY(62px);  opacity: 1; }
+      35%  { transform: translateY(134px); opacity: 1; }
+      43%  { transform: translateY(170px); opacity: 1; }
+      54%  { transform: translateY(216px); opacity: 1; }
+      60%  { transform: translateY(216px); opacity: 0; }
+      62%  { transform: translateY(0px);   opacity: 0; }
+      100% { transform: translateY(0px);   opacity: 0; }
+    }
+
+    @keyframes hm-light-1 {
+      0%, 17.5% { opacity: 0; }
+      21%, 84%  { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes hm-light-2 {
+      0%, 33.5% { opacity: 0; }
+      37%, 84%  { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes hm-light-3 {
+      0%, 41.5% { opacity: 0; }
+      45%, 84%  { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+
+    @keyframes hm-pop-1 {
+      0%, 17.5% { opacity: 0; transform: scale(0.1); }
+      21%       { opacity: 1; transform: scale(1.45); }
+      25%, 84%  { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.1); }
+    }
+    @keyframes hm-pop-2 {
+      0%, 33.5% { opacity: 0; transform: scale(0.1); }
+      37%       { opacity: 1; transform: scale(1.45); }
+      41%, 84%  { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.1); }
+    }
+    @keyframes hm-pop-3 {
+      0%, 41.5% { opacity: 0; transform: scale(0.1); }
+      45%       { opacity: 1; transform: scale(1.45); }
+      49%, 84%  { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.1); }
+    }
+
+    @keyframes hm-ring-1 {
+      0%, 18%   { opacity: 0; transform: scale(0.8); }
+      19.5%     { opacity: 0.9; transform: scale(1.0); }
+      29%       { opacity: 0; transform: scale(2.6); }
+      30%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+    @keyframes hm-ring-2 {
+      0%, 34%   { opacity: 0; transform: scale(0.8); }
+      35.5%     { opacity: 0.9; transform: scale(1.0); }
+      45%       { opacity: 0; transform: scale(2.6); }
+      46%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+    @keyframes hm-ring-3 {
+      0%, 42%   { opacity: 0; transform: scale(0.8); }
+      43.5%     { opacity: 0.9; transform: scale(1.0); }
+      53%       { opacity: 0; transform: scale(2.6); }
+      54%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    @keyframes hm-slide-1 {
+      0%, 17.5% { opacity: 0; transform: translateX(30px); }
+      24%, 84%  { opacity: 1; transform: translateX(0px); }
+      94%, 100% { opacity: 0; transform: translateX(30px); }
+    }
+    @keyframes hm-slide-2 {
+      0%, 33.5% { opacity: 0; transform: translateX(30px); }
+      40%, 84%  { opacity: 1; transform: translateX(0px); }
+      94%, 100% { opacity: 0; transform: translateX(30px); }
+    }
+    @keyframes hm-slide-3 {
+      0%, 41.5% { opacity: 0; transform: translateX(30px); }
+      48%, 84%  { opacity: 1; transform: translateX(0px); }
+      94%, 100% { opacity: 0; transform: translateX(30px); }
+    }
+
+    @keyframes hm-grow-1 {
+      0%, 20%   { transform: scaleX(0); }
+      31%, 84%  { transform: scaleX(1); }
+      94%, 100% { transform: scaleX(0); }
+    }
+    @keyframes hm-grow-2 {
+      0%, 36%   { transform: scaleX(0); }
+      47%, 84%  { transform: scaleX(1); }
+      94%, 100% { transform: scaleX(0); }
+    }
+    @keyframes hm-grow-3 {
+      0%, 44%   { transform: scaleX(0); }
+      55%, 84%  { transform: scaleX(1); }
+      94%, 100% { transform: scaleX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hm-beam {
+        animation: none !important;
+        opacity: 0 !important;
+        display: none !important;
+      }
+      .hm-marker-ring {
+        animation: none !important;
+        opacity: 0 !important;
+        display: none !important;
+      }
+      .hm-line-hl,
+      .hm-code-lit,
+      .hm-marker-dot,
+      .hm-row,
+      .hm-bar {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="hm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05060d"/>
+      <stop offset="55%" stop-color="#060814"/>
+      <stop offset="100%" stop-color="#080a1c"/>
+    </linearGradient>
+
+    <radialGradient id="hm-ambient-left" cx="22%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hm-ambient-right" cx="80%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080a1c" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="hm-grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#8ca0ff" fill-opacity="0.28"/>
+    </pattern>
+
+    <radialGradient id="hm-grid-fade" cx="940" cy="160" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="hm-grid-mask">
+      <rect x="640" y="0" width="560" height="320" fill="url(#hm-grid-fade)"/>
+    </mask>
+
+    <linearGradient id="hm-beam-trail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#62f0ff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#62f0ff" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <filter id="hm-beam-glow" x="-10%" y="-200%" width="120%" height="500%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="hm-editor-clip">
+      <rect x="29" y="67" width="670" height="228" rx="0"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base rounded panel matching header-reference.svg -->
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="21.25" fill="url(#hm-bg)" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="20.5" fill="url(#hm-ambient-left)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="20.5" fill="url(#hm-ambient-right)"/>
+  <rect x="640" y="1.5" width="558.5" height="317" rx="20.5" fill="url(#hm-grid-dots)" mask="url(#hm-grid-mask)"/>
+
+  <!-- Corner framing brackets -->
+  <g fill="none" stroke="#8ca0ff" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="square">
+    <path d="M 720 34 L 720 22 L 732 22"/>
+    <path d="M 1164 22 L 1176 22 L 1176 34"/>
+    <path d="M 720 286 L 720 298 L 732 298"/>
+    <path d="M 1164 298 L 1176 298 L 1176 286"/>
+  </g>
+
+  <!-- Left 60%: Code Editor Pane -->
+  <g id="hm-editor">
+    <rect x="28" y="24" width="672" height="272" rx="12" fill="#0f1428" stroke="rgba(140, 160, 255, 0.34)" stroke-width="1.25"/>
+    <rect x="28" y="24" width="672" height="42" rx="12" fill="#0b0f21"/>
+    <rect x="28" y="54" width="672" height="12" fill="#0b0f21"/>
+    <line x1="28" y1="66" x2="700" y2="66" stroke="rgba(140, 160, 255, 0.22)" stroke-width="1"/>
+    <line x1="76" y1="66" x2="76" y2="296" stroke="rgba(140, 160, 255, 0.16)" stroke-width="1"/>
+
+    <!-- Window dots -->
+    <circle cx="50" cy="45" r="5" fill="#9a86ff" fill-opacity="0.72"/>
+    <circle cx="68" cy="45" r="5" fill="#ffb648" fill-opacity="0.72"/>
+    <circle cx="86" cy="45" r="5" fill="#62f0ff" fill-opacity="0.72"/>
+    <text x="112" y="52" class="hm-mono" font-size="20" fill="#9ba3c8">cache.ts</text>
+    <rect x="112" y="63.5" width="96" height="2.5" rx="1.25" fill="#62f0ff"/>
+
+    <!-- Comment highlight bands -->
+    <rect class="hm-line-hl hm-hl-1" x="80" y="116" width="612" height="30" rx="5"/>
+    <rect class="hm-line-hl hm-hl-2" x="80" y="188" width="612" height="30" rx="5"/>
+    <rect class="hm-line-hl hm-hl-3" x="80" y="224" width="612" height="30" rx="5"/>
+
+    <!-- Gutter markers (amber dot + burst ring) -->
+    <circle class="hm-marker-ring hm-mr-1" cx="52" cy="131" r="7"/>
+    <circle class="hm-marker-dot hm-md-1" cx="52" cy="131" r="6"/>
+
+    <circle class="hm-marker-ring hm-mr-2" cx="52" cy="203" r="7"/>
+    <circle class="hm-marker-dot hm-md-2" cx="52" cy="203" r="6"/>
+
+    <circle class="hm-marker-ring hm-mr-3" cx="52" cy="239" r="7"/>
+    <circle class="hm-marker-dot hm-md-3" cx="52" cy="239" r="6"/>
+
+    <!-- 6 short code lines -->
+    <text x="92" y="102" class="hm-code"><tspan fill="#62f0ff">function</tspan> <tspan fill="#e9ecff">fetchRow(id: string)</tspan> {</text>
+
+    <text x="114" y="138" class="hm-code">// TODO: önbellek ekle</text>
+    <text x="114" y="138" class="hm-code-lit hm-lit-1">// TODO: önbellek ekle</text>
+
+    <text x="114" y="174" class="hm-code"><tspan fill="#9a86ff">const</tspan> <tspan fill="#e9ecff">row = db.get(id)</tspan></text>
+
+    <text x="114" y="210" class="hm-code">// FIXME: zaman aşımı</text>
+    <text x="114" y="210" class="hm-code-lit hm-lit-2">// FIXME: zaman aşımı</text>
+
+    <text x="114" y="246" class="hm-code">// HACK: geçici çözüm</text>
+    <text x="114" y="246" class="hm-code-lit hm-lit-3">// HACK: geçici çözüm</text>
+
+    <text x="114" y="282" class="hm-code"><tspan fill="#62f0ff">return</tspan> <tspan fill="#e9ecff">row</tspan></text>
+
+    <!-- Cyan scan beam (single focal glow element) -->
+    <g clip-path="url(#hm-editor-clip)">
+      <g class="hm-beam">
+        <rect x="29" y="24" width="670" height="46" fill="url(#hm-beam-trail)"/>
+        <line x1="29" y1="69" x2="699" y2="69" stroke="#62f0ff" stroke-width="3" filter="url(#hm-beam-glow)"/>
+        <line x1="29" y1="69" x2="699" y2="69" stroke="#e9ecff" stroke-width="1.2"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right 40%: Heading, Rows with Growing Bars, Subline -->
+  <g id="hm-summary">
+    <text x="738" y="68" class="hm-display" font-size="40" font-weight="700" letter-spacing="0.03em" fill="#e9ecff">Hashmark</text>
+    <line x1="738" y1="80" x2="1166" y2="80" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1"/>
+    <line x1="738" y1="80" x2="796" y2="80" stroke="#62f0ff" stroke-width="2.5" stroke-linecap="round"/>
+
+    <text x="738" y="111" class="hm-display" font-size="20" font-weight="500" fill="#9ba3c8">Teknik borcun haritası</text>
+
+    <!-- Row 1: TODO -->
+    <g class="hm-row hm-row-1">
+      <rect class="hm-node-box" x="738" y="132" width="428" height="42" rx="9"/>
+      <rect x="738" y="143" width="3.5" height="20" rx="1.75" fill="#62f0ff"/>
+      <text x="756" y="160" class="hm-mono" font-size="20" font-weight="600" fill="#e9ecff">TODO</text>
+      <rect x="866" y="148" width="278" height="10" rx="5" fill="#8ca0ff" fill-opacity="0.16"/>
+      <rect class="hm-bar hm-bar-1" x="866" y="148" width="234" height="10" rx="5" fill="#62f0ff"/>
+    </g>
+
+    <!-- Row 2: FIXME -->
+    <g class="hm-row hm-row-2">
+      <rect class="hm-node-box" x="738" y="188" width="428" height="42" rx="9"/>
+      <rect x="738" y="199" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+      <text x="756" y="216" class="hm-mono" font-size="20" font-weight="600" fill="#e9ecff">FIXME</text>
+      <rect x="866" y="204" width="278" height="10" rx="5" fill="#8ca0ff" fill-opacity="0.16"/>
+      <rect class="hm-bar hm-bar-2" x="866" y="204" width="172" height="10" rx="5" fill="#ffb648"/>
+    </g>
+
+    <!-- Row 3: HACK -->
+    <g class="hm-row hm-row-3">
+      <rect class="hm-node-box" x="738" y="244" width="428" height="42" rx="9"/>
+      <rect x="738" y="255" width="3.5" height="20" rx="1.75" fill="#9a86ff"/>
+      <text x="756" y="272" class="hm-mono" font-size="20" font-weight="600" fill="#e9ecff">HACK</text>
+      <rect x="866" y="260" width="278" height="10" rx="5" fill="#8ca0ff" fill-opacity="0.16"/>
+      <rect class="hm-bar hm-bar-3" x="866" y="260" width="112" height="10" rx="5" fill="#9a86ff"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="fl-title fl-desc">
+  <title id="fl-title">FaultLens — Hata gruplama ve kök neden</title>
+  <desc id="fl-desc">Sol taraftan çok sayıda aynı hata satırı akar ve ortadaki parlak odaklı mercekten geçer. Sağ tarafta bu hatalar parmak izi simgeli tek bir 1 hata grubu kartında birleşir ve karttan Kök neden düğümüne bir bağlantı çizgisi çizilir.</desc>
+  <style>
+    .fl-display {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+    }
+    .fl-mono {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 400;
+    }
+    .fl-err-tag {
+      fill: #ffb648;
+      font-weight: 600;
+    }
+    .fl-err-msg {
+      fill: #e9ecff;
+    }
+    .fl-log-pill {
+      fill: #0f1428;
+      fill-opacity: 0.9;
+      stroke: rgba(255, 182, 72, 0.28);
+      stroke-width: 1.25;
+    }
+    .fl-funnel {
+      fill: none;
+      stroke: rgba(140, 160, 255, 0.32);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+    .fl-node-box {
+      fill: #0f1428;
+      stroke: rgba(140, 160, 255, 0.34);
+      stroke-width: 1.25;
+    }
+    .fl-port {
+      fill: #080a1c;
+      stroke-width: 1.75;
+    }
+
+    /* Animated base classes (still state defaults to complete image) */
+    .fl-lane-gate {
+      opacity: 1;
+    }
+    .fl-train {
+      transform: none;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .fl-lens-core {
+      opacity: 0.9;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .fl-fp {
+      opacity: 0.95;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .fl-fp-ripple {
+      fill: none;
+      stroke: #62f0ff;
+      stroke-width: 2;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .fl-out-packet {
+      fill: none;
+      stroke: #62f0ff;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 16 200;
+      stroke-dashoffset: 16;
+      opacity: 0;
+    }
+    .fl-root-line {
+      fill: none;
+      stroke: #62f0ff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    .fl-root-arrow {
+      fill: #62f0ff;
+      opacity: 1;
+    }
+    .fl-root-node {
+      opacity: 1;
+    }
+
+    /* 9s seamless loop (0% == 100%, zero delay) */
+    .fl-g1 { animation: fl-gate-1 9s linear 0s infinite; }
+    .fl-g2 { animation: fl-gate-2 9s linear 0s infinite; }
+    .fl-g3 { animation: fl-gate-3 9s linear 0s infinite; }
+    .fl-g4 { animation: fl-gate-4 9s linear 0s infinite; }
+    .fl-g5 { animation: fl-gate-5 9s linear 0s infinite; }
+
+    .fl-t1 { animation: fl-train-1 9s linear 0s infinite; }
+    .fl-t2 { animation: fl-train-2 9s linear 0s infinite; }
+    .fl-t3 { animation: fl-train-3 9s linear 0s infinite; }
+    .fl-t4 { animation: fl-train-4 9s linear 0s infinite; }
+    .fl-t5 { animation: fl-train-5 9s linear 0s infinite; }
+
+    .fl-lens-core { animation: fl-lens-beat 9s ease-out 0s infinite; }
+    .fl-fp { animation: fl-fp-beat 9s ease-out 0s infinite; }
+    .fl-fp-ripple { animation: fl-fp-wave 9s ease-out 0s infinite; }
+    .fl-out-packet { animation: fl-beam-shot 9s linear 0s infinite; }
+    .fl-root-line { animation: fl-draw-root 9s ease-in-out 0s infinite; }
+    .fl-root-arrow { animation: fl-show-arrow 9s ease-out 0s infinite; }
+    .fl-root-node { animation: fl-show-root 9s ease-out 0s infinite; }
+
+    /* Opacity gates: ramp in 0-6%, dense 5-lane flood through ~58%, shut off cleanly by 63% */
+    @keyframes fl-gate-1 {
+      0%          { opacity: 0; }
+      5%          { opacity: 1; }
+      57%         { opacity: 1; }
+      61.5%, 100% { opacity: 0; }
+    }
+    @keyframes fl-gate-2 {
+      0%          { opacity: 0; }
+      6%          { opacity: 1; }
+      58%         { opacity: 1; }
+      62.5%, 100% { opacity: 0; }
+    }
+    @keyframes fl-gate-3 {
+      0%          { opacity: 0; }
+      4.5%        { opacity: 1; }
+      56.5%       { opacity: 1; }
+      61%, 100%   { opacity: 0; }
+    }
+    @keyframes fl-gate-4 {
+      0%          { opacity: 0; }
+      5.5%        { opacity: 1; }
+      57.5%       { opacity: 1; }
+      62%, 100%   { opacity: 0; }
+    }
+    @keyframes fl-gate-5 {
+      0%          { opacity: 0; }
+      6.5%        { opacity: 1; }
+      58.5%       { opacity: 1; }
+      63%, 100%   { opacity: 0; }
+    }
+
+    /* 5 continuous out-of-phase row trains: 2020px in 5.76s = 351 px/s (~1.40s window cross, ~1.24s pill cross) */
+    @keyframes fl-train-1 {
+      0%        { transform: translateX(0px); }
+      64%       { transform: translateX(2020px); }
+      65%, 100% { transform: translateX(0px); }
+    }
+    @keyframes fl-train-2 {
+      0%        { transform: translateX(184px); }
+      64%       { transform: translateX(2204px); }
+      65%, 100% { transform: translateX(184px); }
+    }
+    @keyframes fl-train-3 {
+      0%        { transform: translateX(368px); }
+      64%       { transform: translateX(2388px); }
+      65%, 100% { transform: translateX(368px); }
+    }
+    @keyframes fl-train-4 {
+      0%        { transform: translateX(92px); }
+      64%       { transform: translateX(2112px); }
+      65%, 100% { transform: translateX(92px); }
+    }
+    @keyframes fl-train-5 {
+      0%        { transform: translateX(276px); }
+      64%       { transform: translateX(2296px); }
+      65%, 100% { transform: translateX(276px); }
+    }
+
+    /* Lens glow pulses rapidly during the full flood: 8, 14, 20, 26, 32, 38, 44, 50, 56, 61 */
+    @keyframes fl-lens-beat {
+      0%, 5%    { transform: scale(1);    opacity: 0.72; }
+      8%        { transform: scale(1.22); opacity: 1; }
+      11.5%     { transform: scale(1);    opacity: 0.72; }
+      14%       { transform: scale(1.22); opacity: 1; }
+      17.5%     { transform: scale(1);    opacity: 0.72; }
+      20%       { transform: scale(1.22); opacity: 1; }
+      23.5%     { transform: scale(1);    opacity: 0.72; }
+      26%       { transform: scale(1.22); opacity: 1; }
+      29.5%     { transform: scale(1);    opacity: 0.72; }
+      32%       { transform: scale(1.22); opacity: 1; }
+      35.5%     { transform: scale(1);    opacity: 0.72; }
+      38%       { transform: scale(1.22); opacity: 1; }
+      41.5%     { transform: scale(1);    opacity: 0.72; }
+      44%       { transform: scale(1.22); opacity: 1; }
+      47.5%     { transform: scale(1);    opacity: 0.72; }
+      50%       { transform: scale(1.22); opacity: 1; }
+      53.5%     { transform: scale(1);    opacity: 0.72; }
+      56%       { transform: scale(1.22); opacity: 1; }
+      58.5%     { transform: scale(1);    opacity: 0.76; }
+      61%       { transform: scale(1.28); opacity: 1; }
+      66%, 100% { transform: scale(1);    opacity: 0.72; }
+    }
+
+    /* Fingerprint concentric arc icon pulse on every surge */
+    @keyframes fl-fp-beat {
+      0%, 6.5%  { transform: scale(1);    opacity: 0.82; }
+      9.5%      { transform: scale(1.16); opacity: 1; }
+      13%       { transform: scale(1);    opacity: 0.82; }
+      15.5%     { transform: scale(1.16); opacity: 1; }
+      19%       { transform: scale(1);    opacity: 0.82; }
+      21.5%     { transform: scale(1.16); opacity: 1; }
+      25%       { transform: scale(1);    opacity: 0.82; }
+      27.5%     { transform: scale(1.16); opacity: 1; }
+      31%       { transform: scale(1);    opacity: 0.82; }
+      33.5%     { transform: scale(1.16); opacity: 1; }
+      37%       { transform: scale(1);    opacity: 0.82; }
+      39.5%     { transform: scale(1.16); opacity: 1; }
+      43%       { transform: scale(1);    opacity: 0.82; }
+      45.5%     { transform: scale(1.16); opacity: 1; }
+      49%       { transform: scale(1);    opacity: 0.82; }
+      51.5%     { transform: scale(1.16); opacity: 1; }
+      55%       { transform: scale(1);    opacity: 0.82; }
+      57.5%     { transform: scale(1.16); opacity: 1; }
+      60%       { transform: scale(1);    opacity: 0.84; }
+      62%       { transform: scale(1.2);  opacity: 1; }
+      67%, 100% { transform: scale(1);    opacity: 0.82; }
+    }
+
+    /* Expanding ripple ring around fingerprint icon */
+    @keyframes fl-fp-wave {
+      0%, 8.5%  { transform: scale(0.85); opacity: 0; }
+      9.5%      { transform: scale(0.95); opacity: 0.85; }
+      13.5%     { transform: scale(1.44); opacity: 0; }
+      14.5%     { transform: scale(0.92); opacity: 0; }
+      15.5%     { transform: scale(0.98); opacity: 0.85; }
+      19.5%     { transform: scale(1.44); opacity: 0; }
+      20.5%     { transform: scale(0.92); opacity: 0; }
+      21.5%     { transform: scale(0.98); opacity: 0.85; }
+      25.5%     { transform: scale(1.44); opacity: 0; }
+      26.5%     { transform: scale(0.92); opacity: 0; }
+      27.5%     { transform: scale(0.98); opacity: 0.85; }
+      31.5%     { transform: scale(1.44); opacity: 0; }
+      32.5%     { transform: scale(0.92); opacity: 0; }
+      33.5%     { transform: scale(0.98); opacity: 0.85; }
+      37.5%     { transform: scale(1.44); opacity: 0; }
+      38.5%     { transform: scale(0.92); opacity: 0; }
+      39.5%     { transform: scale(0.98); opacity: 0.85; }
+      43.5%     { transform: scale(1.44); opacity: 0; }
+      44.5%     { transform: scale(0.92); opacity: 0; }
+      45.5%     { transform: scale(0.98); opacity: 0.85; }
+      49.5%     { transform: scale(1.44); opacity: 0; }
+      50.5%     { transform: scale(0.92); opacity: 0; }
+      51.5%     { transform: scale(0.98); opacity: 0.85; }
+      55.5%     { transform: scale(1.44); opacity: 0; }
+      56.5%     { transform: scale(0.92); opacity: 0; }
+      57.5%     { transform: scale(0.98); opacity: 0.85; }
+      60.5%     { transform: scale(1.44); opacity: 0; }
+      61%       { transform: scale(0.92); opacity: 0; }
+      62%       { transform: scale(0.98); opacity: 0.92; }
+      66.5%     { transform: scale(1.50); opacity: 0; }
+      67%, 100% { transform: scale(0.85); opacity: 0; }
+    }
+
+    /* Output beam cyan pulse packets lens -> card */
+    @keyframes fl-beam-shot {
+      0%, 7%    { stroke-dashoffset: 16;   opacity: 0; }
+      7.5%      { stroke-dashoffset: 16;   opacity: 1; }
+      10%       { stroke-dashoffset: -100; opacity: 0; }
+      13%       { stroke-dashoffset: 16;   opacity: 0; }
+      13.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      16%       { stroke-dashoffset: -100; opacity: 0; }
+      19%       { stroke-dashoffset: 16;   opacity: 0; }
+      19.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      22%       { stroke-dashoffset: -100; opacity: 0; }
+      25%       { stroke-dashoffset: 16;   opacity: 0; }
+      25.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      28%       { stroke-dashoffset: -100; opacity: 0; }
+      31%       { stroke-dashoffset: 16;   opacity: 0; }
+      31.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      34%       { stroke-dashoffset: -100; opacity: 0; }
+      37%       { stroke-dashoffset: 16;   opacity: 0; }
+      37.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      40%       { stroke-dashoffset: -100; opacity: 0; }
+      43%       { stroke-dashoffset: 16;   opacity: 0; }
+      43.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      46%       { stroke-dashoffset: -100; opacity: 0; }
+      49%       { stroke-dashoffset: 16;   opacity: 0; }
+      49.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      52%       { stroke-dashoffset: -100; opacity: 0; }
+      55%       { stroke-dashoffset: 16;   opacity: 0; }
+      55.5%     { stroke-dashoffset: 16;   opacity: 1; }
+      58%       { stroke-dashoffset: -100; opacity: 0; }
+      59.5%     { stroke-dashoffset: 16;   opacity: 0; }
+      60%       { stroke-dashoffset: 16;   opacity: 1; }
+      62.5%     { stroke-dashoffset: -100; opacity: 0; }
+      63%, 100% { stroke-dashoffset: 16;   opacity: 0; }
+    }
+
+    /* Draw connector line to "Kök neden" after collapse, hold, then soft reset */
+    @keyframes fl-draw-root {
+      0%, 61%   { stroke-dashoffset: 100; opacity: 0; }
+      63%       { opacity: 1; }
+      71%, 86%  { stroke-dashoffset: 0; opacity: 1; }
+      94%       { stroke-dashoffset: 0; opacity: 0; }
+      95%, 100% { stroke-dashoffset: 100; opacity: 0; }
+    }
+    @keyframes fl-show-arrow {
+      0%, 69%   { opacity: 0; }
+      73%, 86%  { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes fl-show-root {
+      0%, 67%   { opacity: 0.28; }
+      73%, 86%  { opacity: 1; }
+      94%, 100% { opacity: 0.28; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fl-lane-gate,
+      .fl-train,
+      .fl-root-line,
+      .fl-root-arrow,
+      .fl-root-node,
+      .fl-fp,
+      .fl-lens-core {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .fl-fp-ripple,
+      .fl-out-packet {
+        animation: none !important;
+        opacity: 0 !important;
+        display: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="fl-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05060d"/>
+      <stop offset="55%" stop-color="#060814"/>
+      <stop offset="100%" stop-color="#080a1c"/>
+    </linearGradient>
+
+    <radialGradient id="fl-ambient-left" cx="18%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#ffb648" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#05060d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="fl-ambient-right" cx="80%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080a1c" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="fl-lens-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#62f0ff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#62f0ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="fl-grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#8ca0ff" fill-opacity="0.28"/>
+    </pattern>
+
+    <radialGradient id="fl-grid-fade" cx="920" cy="160" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="fl-grid-mask">
+      <rect x="600" y="0" width="600" height="320" fill="url(#fl-grid-fade)"/>
+    </mask>
+
+    <!-- Single focal glow filter on the lens -->
+    <filter id="fl-lens-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="fl-stream-clip">
+      <rect x="18" y="20" width="490" height="280"/>
+    </clipPath>
+
+    <linearGradient id="fl-stream-fade" gradientUnits="userSpaceOnUse" x1="18" y1="0" x2="508" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="2.4%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="91%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="94%" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="97.5%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <mask id="fl-stream-mask" maskUnits="userSpaceOnUse" x="18" y="20" width="490" height="280">
+      <path d="M 18 20 L 466 20 Q 486 20 508 115 L 508 195 Q 486 290 466 290 L 18 290 Z" fill="url(#fl-stream-fade)"/>
+    </mask>
+  </defs>
+
+  <!-- Base rounded panel matching header-reference.svg -->
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="21.25" fill="url(#fl-bg)" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="20.5" fill="url(#fl-ambient-left)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="20.5" fill="url(#fl-ambient-right)"/>
+  <rect x="600" y="1.5" width="598.5" height="317" rx="20.5" fill="url(#fl-grid-dots)" mask="url(#fl-grid-mask)"/>
+
+  <!-- Corner framing brackets -->
+  <g fill="none" stroke="#8ca0ff" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="square">
+    <path d="M 678 34 L 678 22 L 690 22"/>
+    <path d="M 1164 22 L 1176 22 L 1176 34"/>
+    <path d="M 678 286 L 678 298 L 690 298"/>
+    <path d="M 1164 298 L 1176 298 L 1176 286"/>
+  </g>
+
+  <!-- Converging funnel guides from 5 rows into lens -->
+  <g id="fl-guides">
+    <path class="fl-funnel" d="M 468 55 C 510 55 524 128 568 155"/>
+    <path class="fl-funnel" d="M 468 105 C 506 105 526 142 568 155"/>
+    <path class="fl-funnel" d="M 468 155 L 568 155"/>
+    <path class="fl-funnel" d="M 468 205 C 506 205 526 168 568 155"/>
+    <path class="fl-funnel" d="M 468 255 C 510 255 524 182 568 155"/>
+
+    <!-- Output beam base line lens -> card -->
+    <line x1="626" y1="155" x2="692" y2="155" stroke="rgba(140, 160, 255, 0.4)" stroke-width="2" stroke-linecap="round"/>
+    <path class="fl-out-packet" pathLength="100" d="M 626 155 L 694 155"/>
+    <polygon points="700,155 690,150 690,160" fill="#62f0ff"/>
+  </g>
+
+  <!-- Left: Dense 5-lane flood of identical error log rows -->
+  <g id="fl-stream" clip-path="url(#fl-stream-clip)" mask="url(#fl-stream-mask)">
+    <!-- Lane 1 (phase 0px) -->
+    <g class="fl-lane-gate fl-g1">
+      <g class="fl-train fl-t1">
+        <rect class="fl-log-pill" x="30" y="38" width="436" height="34" rx="7"/>
+        <rect x="30" y="45" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="44" y="62" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-430" y="38" width="436" height="34" rx="7"/>
+        <rect x="-430" y="45" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-416" y="62" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-890" y="38" width="436" height="34" rx="7"/>
+        <rect x="-890" y="45" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-876" y="62" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1350" y="38" width="436" height="34" rx="7"/>
+        <rect x="-1350" y="45" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1336" y="62" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1810" y="38" width="436" height="34" rx="7"/>
+        <rect x="-1810" y="45" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1796" y="62" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-2270" y="38" width="436" height="34" rx="7"/>
+        <rect x="-2270" y="45" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-2256" y="62" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+      </g>
+    </g>
+
+    <!-- Lane 2 (phase 184px) -->
+    <g class="fl-lane-gate fl-g2">
+      <g class="fl-train fl-t2">
+        <rect class="fl-log-pill" x="30" y="88" width="436" height="34" rx="7"/>
+        <rect x="30" y="95" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="44" y="112" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-430" y="88" width="436" height="34" rx="7"/>
+        <rect x="-430" y="95" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-416" y="112" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-890" y="88" width="436" height="34" rx="7"/>
+        <rect x="-890" y="95" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-876" y="112" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1350" y="88" width="436" height="34" rx="7"/>
+        <rect x="-1350" y="95" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1336" y="112" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1810" y="88" width="436" height="34" rx="7"/>
+        <rect x="-1810" y="95" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1796" y="112" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-2270" y="88" width="436" height="34" rx="7"/>
+        <rect x="-2270" y="95" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-2256" y="112" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+      </g>
+    </g>
+
+    <!-- Lane 3 (phase 368px, extra tail row so left edge stays packed through shut-off) -->
+    <g class="fl-lane-gate fl-g3">
+      <g class="fl-train fl-t3">
+        <rect class="fl-log-pill" x="30" y="138" width="436" height="34" rx="7"/>
+        <rect x="30" y="145" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="44" y="162" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-430" y="138" width="436" height="34" rx="7"/>
+        <rect x="-430" y="145" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-416" y="162" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-890" y="138" width="436" height="34" rx="7"/>
+        <rect x="-890" y="145" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-876" y="162" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1350" y="138" width="436" height="34" rx="7"/>
+        <rect x="-1350" y="145" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1336" y="162" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1810" y="138" width="436" height="34" rx="7"/>
+        <rect x="-1810" y="145" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1796" y="162" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-2270" y="138" width="436" height="34" rx="7"/>
+        <rect x="-2270" y="145" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-2256" y="162" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-2730" y="138" width="436" height="34" rx="7"/>
+        <rect x="-2730" y="145" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-2716" y="162" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+      </g>
+    </g>
+
+    <!-- Lane 4 (phase 92px) -->
+    <g class="fl-lane-gate fl-g4">
+      <g class="fl-train fl-t4">
+        <rect class="fl-log-pill" x="30" y="188" width="436" height="34" rx="7"/>
+        <rect x="30" y="195" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="44" y="212" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-430" y="188" width="436" height="34" rx="7"/>
+        <rect x="-430" y="195" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-416" y="212" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-890" y="188" width="436" height="34" rx="7"/>
+        <rect x="-890" y="195" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-876" y="212" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1350" y="188" width="436" height="34" rx="7"/>
+        <rect x="-1350" y="195" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1336" y="212" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1810" y="188" width="436" height="34" rx="7"/>
+        <rect x="-1810" y="195" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1796" y="212" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-2270" y="188" width="436" height="34" rx="7"/>
+        <rect x="-2270" y="195" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-2256" y="212" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+      </g>
+    </g>
+
+    <!-- Lane 5 (phase 276px) -->
+    <g class="fl-lane-gate fl-g5">
+      <g class="fl-train fl-t5">
+        <rect class="fl-log-pill" x="30" y="238" width="436" height="34" rx="7"/>
+        <rect x="30" y="245" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="44" y="262" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-430" y="238" width="436" height="34" rx="7"/>
+        <rect x="-430" y="245" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-416" y="262" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-890" y="238" width="436" height="34" rx="7"/>
+        <rect x="-890" y="245" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-876" y="262" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1350" y="238" width="436" height="34" rx="7"/>
+        <rect x="-1350" y="245" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1336" y="262" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-1810" y="238" width="436" height="34" rx="7"/>
+        <rect x="-1810" y="245" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-1796" y="262" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+        <rect class="fl-log-pill" x="-2270" y="238" width="436" height="34" rx="7"/>
+        <rect x="-2270" y="245" width="3.5" height="20" rx="1.75" fill="#ffb648"/>
+        <text x="-2256" y="262" class="fl-mono" xml:space="preserve"><tspan class="fl-err-tag">ERROR</tspan>  <tspan class="fl-err-msg">bağlantı zaman aşımı</tspan></text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Centre: Focal Lens (single focal glow element) -->
+  <g id="fl-lens">
+    <circle cx="568" cy="155" r="88" fill="url(#fl-lens-halo)"/>
+    <circle cx="568" cy="155" r="58" fill="#080e22" fill-opacity="0.72" stroke="#62f0ff" stroke-width="2.5" filter="url(#fl-lens-glow)"/>
+    <circle cx="568" cy="155" r="46" fill="none" stroke="#8ca0ff" stroke-opacity="0.34" stroke-width="1.25" stroke-dasharray="10 7"/>
+    <path d="M 538 122 A 44 44 0 0 1 594 120" fill="none" stroke="#e9ecff" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+    <circle class="fl-lens-core" cx="568" cy="155" r="17" fill="#62f0ff" fill-opacity="0.28" stroke="#62f0ff" stroke-width="2"/>
+    <circle cx="568" cy="155" r="6" fill="#e9ecff"/>
+    <circle class="fl-port" cx="626" cy="155" r="3.5" stroke="#62f0ff"/>
+  </g>
+
+  <!-- Right: Heading top-right, ONE group card, connector line, Root cause node -->
+  <g id="fl-right">
+    <!-- Top right heading -->
+    <text x="1166" y="62" class="fl-display" font-size="40" font-weight="700" letter-spacing="0.03em" fill="#e9ecff" text-anchor="end">FaultLens</text>
+    <line x1="700" y1="74" x2="1166" y2="74" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1"/>
+    <line x1="1098" y1="74" x2="1166" y2="74" stroke="#62f0ff" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- ONE collapsed group card: "1 hata grubu" -->
+    <g id="fl-group-card">
+      <rect class="fl-node-box" x="700" y="107" width="466" height="96" rx="12"/>
+      <rect x="905" y="106" width="56" height="2.5" rx="1.25" fill="#62f0ff"/>
+
+      <!-- Expanding ripple ring behind fingerprint icon -->
+      <circle class="fl-fp-ripple" cx="764" cy="155" r="30"/>
+
+      <!-- Fingerprint-like concentric arc icon -->
+      <g class="fl-fp" fill="none" stroke-linecap="round" stroke-width="2.5">
+        <path d="M 738 155 A 26 26 0 0 1 789 147" stroke="#9a86ff"/>
+        <path d="M 744 167 A 22 22 0 0 0 784 168" stroke="#62f0ff" stroke-opacity="0.72"/>
+        <path d="M 746 155 A 18 18 0 0 1 781 151" stroke="#62f0ff"/>
+        <path d="M 751 166 A 14 14 0 0 0 778 164" stroke="#9a86ff"/>
+        <path d="M 754 155 A 10 10 0 0 1 774 155" stroke="#62f0ff"/>
+        <path d="M 761 155 A 3 3 0 0 1 767 155" stroke="#e9ecff"/>
+      </g>
+
+      <text x="816" y="165" class="fl-display" font-size="30" font-weight="700" fill="#e9ecff">1 hata grubu</text>
+
+      <!-- Card bottom port for root cause connector -->
+      <circle class="fl-port" cx="764" cy="203" r="3.5" stroke="#62f0ff"/>
+    </g>
+
+    <!-- Connector line drawn from card to "Kök neden" -->
+    <path class="fl-root-line" pathLength="100" d="M 764 203 L 764 254 Q 764 264 774 264 L 854 264"/>
+    <polygon class="fl-root-arrow" points="864,264 853,258.5 853,269.5"/>
+
+    <!-- Small node: "Kök neden" -->
+    <g class="fl-root-node">
+      <rect class="fl-node-box" x="864" y="236" width="302" height="56" rx="10"/>
+      <rect x="987" y="235" width="56" height="2.5" rx="1.25" fill="#9a86ff"/>
+      <circle cx="892" cy="264" r="5" fill="#9a86ff"/>
+      <text x="912" y="272" class="fl-display" font-size="24" font-weight="600" fill="#e9ecff">Kök neden</text>
+    </g>
+  </g>
+</svg>

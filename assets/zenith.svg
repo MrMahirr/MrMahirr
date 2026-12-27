@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="zen-title zen-desc">
+  <title id="zen-title">Zenith — Duruş Takibi ve Ortam Aydınlatması</title>
+  <desc id="zen-desc">Sol tarafta Zenith başlığı, Odan seni fark ediyor alt yazısı ve duruş etiketi; sağ tarafta masa, monitör, kamera görüş konisi, sandalye ve oturan bir figürden oluşan çizgisel sahne. Figür kamburlaştıkça alt LED şerit ve omurga çizgisi kırmızıya dönüp nabız gibi atar, etiket Duruş: iyi yerine Duruş: kambur olur; figür doğrulduğunda her şey yeniden camgöbeğine döner.</desc>
+  <style>
+    .zen-display {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+    }
+    .zen-mono {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    }
+    .zen-txt-main { fill: #e9ecff; }
+    .zen-txt-muted { fill: #9ba3c8; }
+    .zen-txt-cyan { fill: #62f0ff; }
+    .zen-txt-red { fill: #ff6b81; }
+
+    .zen-line-dim {
+      fill: none;
+      stroke: rgba(140, 160, 255, 0.36);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .zen-line-furniture {
+      fill: none;
+      stroke: rgba(155, 163, 200, 0.56);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .zen-line-chair {
+      fill: none;
+      stroke: rgba(140, 160, 255, 0.46);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .zen-body-leg-back {
+      fill: none;
+      stroke: #7a85ad;
+      stroke-width: 9.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.46;
+    }
+    .zen-body-stroke {
+      fill: none;
+      stroke: #c4cdf0;
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .zen-body-arm {
+      fill: none;
+      stroke: #dce3ff;
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .zen-head-shell {
+      fill: #0e1326;
+      stroke: #dce3ff;
+      stroke-width: 5.5;
+    }
+
+    .zen-spine-cyan {
+      fill: none;
+      stroke: #62f0ff;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.92;
+    }
+    .zen-spine-red {
+      fill: none;
+      stroke: #ff6b81;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+    }
+
+    .zen-upper {
+      transform-box: view-box;
+      transform-origin: 868px 204px;
+      animation: zen-slouch-torso 9s linear 0s infinite;
+    }
+    .zen-head-grp {
+      transform-box: view-box;
+      transform-origin: 864px 126px;
+      animation: zen-slouch-head 9s linear 0s infinite;
+    }
+    .zen-arm-grp {
+      transform-box: view-box;
+      transform-origin: 864px 126px;
+      animation: zen-counter-arm 9s linear 0s infinite;
+    }
+
+    .zen-cyan-state {
+      opacity: 1;
+      animation: zen-state-cyan 9s linear 0s infinite;
+    }
+    .zen-red-state {
+      opacity: 0;
+      animation: zen-state-red 9s linear 0s infinite;
+    }
+    .zen-red-pulse {
+      opacity: 0;
+      animation: zen-pulse-red 9s linear 0s infinite;
+    }
+    .zen-spine-cyan {
+      animation: zen-state-cyan 9s linear 0s infinite;
+    }
+    .zen-spine-red {
+      animation: zen-pulse-red 9s linear 0s infinite;
+    }
+    .zen-led-cyan-grp {
+      opacity: 1;
+      animation: zen-state-cyan 9s linear 0s infinite;
+    }
+    .zen-led-red-grp {
+      opacity: 0;
+      animation: zen-pulse-red 9s linear 0s infinite;
+    }
+    .zen-shimmer {
+      transform-box: view-box;
+      transform-origin: 0px 308px;
+      opacity: 0;
+      animation: zen-led-shimmer 9s linear 0s infinite;
+    }
+    .zen-label-good {
+      opacity: 1;
+      animation: zen-good-label 9s linear 0s infinite;
+    }
+    .zen-label-bad {
+      opacity: 0;
+      animation: zen-bad-label 9s linear 0s infinite;
+    }
+    .zen-cone-cyan {
+      opacity: 1;
+      animation: zen-state-cyan 9s linear 0s infinite;
+    }
+    .zen-cone-red {
+      opacity: 0;
+      animation: zen-pulse-red 9s linear 0s infinite;
+    }
+    .zen-steam-1 {
+      transform-box: view-box;
+      transform-origin: 636px 160px;
+      opacity: 0;
+      animation: zen-steam-rise-1 9s linear 0s infinite;
+    }
+    .zen-steam-2 {
+      transform-box: view-box;
+      transform-origin: 644px 160px;
+      opacity: 0;
+      animation: zen-steam-rise-2 9s linear 0s infinite;
+    }
+
+    @keyframes zen-slouch-torso {
+      0%   { transform: rotate(0deg); }
+      24%  { transform: rotate(0deg); }
+      31%  { transform: rotate(-6deg); }
+      38%  { transform: rotate(-16deg); }
+      44%  { transform: rotate(-20deg); }
+      74%  { transform: rotate(-20deg); }
+      80%  { transform: rotate(-14deg); }
+      86%  { transform: rotate(-4deg); }
+      91%  { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes zen-slouch-head {
+      0%   { transform: rotate(0deg); }
+      24%  { transform: rotate(0deg); }
+      32%  { transform: rotate(-4deg); }
+      44%  { transform: rotate(-12deg); }
+      74%  { transform: rotate(-12deg); }
+      84%  { transform: rotate(-3deg); }
+      91%  { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes zen-counter-arm {
+      0%   { transform: rotate(0deg); }
+      24%  { transform: rotate(0deg); }
+      31%  { transform: rotate(6.6deg); }
+      38%  { transform: rotate(17.6deg); }
+      44%  { transform: rotate(22deg); }
+      74%  { transform: rotate(22deg); }
+      80%  { transform: rotate(15.4deg); }
+      86%  { transform: rotate(4.4deg); }
+      91%  { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes zen-state-cyan {
+      0%   { opacity: 1; }
+      36%  { opacity: 1; }
+      44%  { opacity: 0; }
+      76%  { opacity: 0; }
+      86%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes zen-state-red {
+      0%   { opacity: 0; }
+      36%  { opacity: 0; }
+      44%  { opacity: 1; }
+      76%  { opacity: 1; }
+      86%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes zen-pulse-red {
+      0%   { opacity: 0; }
+      36%  { opacity: 0; }
+      44%  { opacity: 1; }
+      51%  { opacity: 0.42; }
+      58%  { opacity: 1; }
+      65%  { opacity: 0.42; }
+      72%  { opacity: 1; }
+      77%  { opacity: 0.85; }
+      86%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes zen-good-label {
+      0%   { opacity: 1; }
+      40%  { opacity: 1; }
+      43%  { opacity: 0; }
+      80%  { opacity: 0; }
+      83%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes zen-bad-label {
+      0%   { opacity: 0; }
+      40%  { opacity: 0; }
+      43%  { opacity: 1; }
+      80%  { opacity: 1; }
+      83%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes zen-led-shimmer {
+      0%   { transform: translateX(-320px); opacity: 0; }
+      3%   { opacity: 0.92; }
+      26%  { transform: translateX(1220px); opacity: 0.92; }
+      29%  { opacity: 0; }
+      85%  { transform: translateX(1220px); opacity: 0; }
+      86%  { transform: translateX(-320px); opacity: 0; }
+      100% { transform: translateX(-320px); opacity: 0; }
+    }
+
+    @keyframes zen-steam-rise-1 {
+      0%   { transform: translateY(0px); opacity: 0; }
+      10%  { opacity: 0.45; }
+      40%  { transform: translateY(-16px); opacity: 0; }
+      50%  { transform: translateY(0px); opacity: 0; }
+      62%  { opacity: 0.45; }
+      92%  { transform: translateY(-16px); opacity: 0; }
+      100% { transform: translateY(0px); opacity: 0; }
+    }
+    @keyframes zen-steam-rise-2 {
+      0%   { transform: translateY(-8px); opacity: 0; }
+      18%  { transform: translateY(-15px); opacity: 0; }
+      26%  { transform: translateY(0px); opacity: 0; }
+      38%  { opacity: 0.4; }
+      70%  { transform: translateY(-17px); opacity: 0; }
+      100% { transform: translateY(-8px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .zen-upper,
+      .zen-head-grp,
+      .zen-arm-grp,
+      .zen-cyan-state,
+      .zen-red-state,
+      .zen-red-pulse,
+      .zen-spine-cyan,
+      .zen-spine-red,
+      .zen-led-cyan-grp,
+      .zen-led-red-grp,
+      .zen-shimmer,
+      .zen-label-good,
+      .zen-label-bad,
+      .zen-cone-cyan,
+      .zen-cone-red,
+      .zen-steam-1,
+      .zen-steam-2 {
+        animation: none !important;
+        transform: none !important;
+      }
+      .zen-cyan-state,
+      .zen-spine-cyan,
+      .zen-led-cyan-grp,
+      .zen-label-good,
+      .zen-cone-cyan {
+        opacity: 1 !important;
+      }
+      .zen-red-state,
+      .zen-red-pulse,
+      .zen-spine-red,
+      .zen-led-red-grp,
+      .zen-shimmer,
+      .zen-label-bad,
+      .zen-cone-red {
+        opacity: 0 !important;
+      }
+      .zen-steam-1,
+      .zen-steam-2 {
+        opacity: 0.35 !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="zen-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05060d"/>
+      <stop offset="55%" stop-color="#060814"/>
+      <stop offset="100%" stop-color="#080a1c"/>
+    </linearGradient>
+
+    <radialGradient id="zen-ambient-left" cx="16%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="zen-ambient-right" cx="72%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#080a1c" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="zen-grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#8ca0ff" fill-opacity="0.22"/>
+    </pattern>
+
+    <radialGradient id="zen-grid-fade" cx="810" cy="155" r="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="zen-grid-mask">
+      <rect x="420" y="0" width="780" height="320" fill="url(#zen-grid-fade)"/>
+    </mask>
+
+    <clipPath id="zen-panel-clip">
+      <rect x="1.5" y="1.5" width="1197" height="317" rx="20.5"/>
+    </clipPath>
+
+    <linearGradient id="zen-cone-grad-cyan" x1="615" y1="58" x2="990" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#62f0ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#62f0ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="zen-cone-grad-red" x1="615" y1="58" x2="990" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b81" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#ff6b81" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#ff6b81" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="zen-led-wash-cyan" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#62f0ff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#62f0ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="zen-led-wash-red" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b81" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#ff6b81" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ff6b81" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="zen-shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#b8fbff" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="58%" stop-color="#b8fbff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#62f0ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="zen-led-glow" x="-5%" y="-300%" width="110%" height="700%">
+      <feGaussianBlur stdDeviation="5" result="zen-blur"/>
+      <feMerge>
+        <feMergeNode in="zen-blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#zen-panel-clip)">
+    <rect x="0" y="0" width="1200" height="320" fill="url(#zen-bg)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#zen-ambient-left)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#zen-ambient-right)"/>
+    <rect x="420" y="0" width="780" height="320" fill="url(#zen-grid-dots)" mask="url(#zen-grid-mask)"/>
+
+    <g fill="none" stroke="#8ca0ff" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="square">
+      <path d="M 448 38 L 448 26 L 460 26"/>
+      <path d="M 1152 26 L 1164 26 L 1164 38"/>
+      <path d="M 448 274 L 448 286 L 460 286"/>
+      <path d="M 1152 286 L 1164 286 L 1164 274"/>
+    </g>
+
+    <g id="zen-copy">
+      <text x="56" y="102" class="zen-display zen-txt-main" font-size="56" font-weight="700" letter-spacing="0.03em">Zenith</text>
+
+      <line x1="56" y1="128" x2="368" y2="128" stroke="#8ca0ff" stroke-opacity="0.24" stroke-width="1.25"/>
+      <line class="zen-cyan-state" x1="56" y1="128" x2="122" y2="128" stroke="#62f0ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line class="zen-red-state" x1="56" y1="128" x2="122" y2="128" stroke="#ff6b81" stroke-width="2.5" stroke-linecap="round"/>
+
+      <text x="56" y="170" class="zen-display zen-txt-main" font-size="20" font-weight="500" letter-spacing="0.01em">Odan seni fark ediyor</text>
+
+      <g id="zen-status-pill">
+        <rect x="56" y="200" width="318" height="48" rx="10" fill="#0f1428" stroke="rgba(140, 160, 255, 0.34)" stroke-width="1.25"/>
+        <rect class="zen-cyan-state" x="56" y="200" width="318" height="48" rx="10" fill="none" stroke="#62f0ff" stroke-opacity="0.45" stroke-width="1.25"/>
+        <rect class="zen-red-pulse" x="56" y="200" width="318" height="48" rx="10" fill="#ff6b81" fill-opacity="0.08" stroke="#ff6b81" stroke-width="1.5"/>
+
+        <circle class="zen-cyan-state" cx="80" cy="224" r="5" fill="#62f0ff"/>
+        <circle class="zen-red-pulse" cx="80" cy="224" r="5" fill="#ff6b81"/>
+
+        <text x="98" y="231" class="zen-mono zen-txt-cyan zen-label-good" font-size="20" font-weight="500">Duruş: iyi</text>
+        <text x="98" y="231" class="zen-mono zen-txt-red zen-label-bad" font-size="20" font-weight="500">Duruş: kambur</text>
+      </g>
+    </g>
+
+    <g id="zen-scene">
+      <line x1="470" y1="274" x2="1136" y2="274" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+
+      <g id="zen-camera-cone">
+        <g class="zen-cone-cyan">
+          <path d="M 615 58.5 L 990 16 L 990 198 Z" fill="url(#zen-cone-grad-cyan)"/>
+          <line x1="615" y1="58.5" x2="985" y2="17" stroke="#62f0ff" stroke-opacity="0.22" stroke-width="1.25" stroke-dasharray="6 6"/>
+          <line x1="615" y1="58.5" x2="985" y2="196" stroke="#62f0ff" stroke-opacity="0.22" stroke-width="1.25" stroke-dasharray="6 6"/>
+        </g>
+        <g class="zen-cone-red">
+          <path d="M 615 58.5 L 990 16 L 990 198 Z" fill="url(#zen-cone-grad-red)"/>
+          <line x1="615" y1="58.5" x2="985" y2="17" stroke="#ff6b81" stroke-opacity="0.34" stroke-width="1.25" stroke-dasharray="6 6"/>
+          <line x1="615" y1="58.5" x2="985" y2="196" stroke="#ff6b81" stroke-opacity="0.34" stroke-width="1.25" stroke-dasharray="6 6"/>
+        </g>
+      </g>
+
+      <g id="zen-window-hint" opacity="0.26">
+        <rect x="1032" y="48" width="84" height="106" rx="8" fill="none" stroke="#8ca0ff" stroke-width="1.25"/>
+        <line x1="1074" y1="48" x2="1074" y2="154" stroke="#8ca0ff" stroke-width="1"/>
+        <line x1="1032" y1="101" x2="1116" y2="101" stroke="#8ca0ff" stroke-width="1"/>
+        <circle cx="1096" cy="74" r="7" fill="none" stroke="#9ba3c8" stroke-width="1.25"/>
+      </g>
+
+      <g id="zen-desk">
+        <rect x="496" y="184" width="268" height="10" rx="5" fill="#131932" stroke="rgba(155, 163, 200, 0.56)" stroke-width="2"/>
+        <line x1="518" y1="194" x2="518" y2="274" class="zen-line-furniture"/>
+        <line x1="704" y1="194" x2="704" y2="274" class="zen-line-furniture"/>
+        <line x1="518" y1="248" x2="704" y2="248" stroke="rgba(140, 160, 255, 0.28)" stroke-width="2" stroke-linecap="round"/>
+
+        <g id="zen-plant">
+          <path d="M 521 168 L 543 168 L 539 184 L 525 184 Z" fill="#0f1428" stroke="rgba(155, 163, 200, 0.58)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 532 168 Q 530 152 520 144" fill="none" stroke="#62f0ff" stroke-opacity="0.58" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 532 168 Q 534 150 544 143" fill="none" stroke="#62f0ff" stroke-opacity="0.58" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 532 168 Q 532 146 532 137" fill="none" stroke="#62f0ff" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+
+        <g id="zen-mug">
+          <rect x="628" y="167" width="18" height="17" rx="3" fill="#0f1428" stroke="rgba(155, 163, 200, 0.58)" stroke-width="2"/>
+          <path d="M 646 171 Q 652 171 652 175.5 Q 652 180 646 180" fill="none" stroke="rgba(155, 163, 200, 0.58)" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="zen-steam-1" d="M 634 162 Q 631 157 635 153 Q 639 149 635 144" fill="none" stroke="#9ba3c8" stroke-width="1.5" stroke-linecap="round"/>
+          <path class="zen-steam-2" d="M 641 162 Q 644 157 640 153 Q 637 149 641 144" fill="none" stroke="#9ba3c8" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+
+        <rect x="676" y="179" width="66" height="5" rx="2.5" fill="#1b2342" stroke="rgba(155, 163, 200, 0.52)" stroke-width="1.5"/>
+
+        <g id="zen-monitor">
+          <line x1="566" y1="184" x2="620" y2="184" stroke="rgba(155, 163, 200, 0.65)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="588" y1="183" x2="594" y2="146" stroke="rgba(155, 163, 200, 0.65)" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="586,68 596,68 607,148 597,148" fill="#0f1428" stroke="rgba(155, 163, 200, 0.72)" stroke-width="2" stroke-linejoin="round"/>
+          <line class="zen-cyan-state" x1="598" y1="71" x2="608" y2="145" stroke="#62f0ff" stroke-width="2.5" stroke-linecap="round"/>
+          <line class="zen-red-state" x1="598" y1="71" x2="608" y2="145" stroke="#ff6b81" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <g id="zen-camera">
+          <rect x="590" y="52" width="24" height="13" rx="4" fill="#131932" stroke="rgba(155, 163, 200, 0.78)" stroke-width="1.75"/>
+          <line x1="596" y1="65" x2="596" y2="69" stroke="rgba(155, 163, 200, 0.78)" stroke-width="2.5"/>
+          <line class="zen-cyan-state" x1="614" y1="56" x2="616" y2="61" stroke="#62f0ff" stroke-width="2.25" stroke-linecap="round"/>
+          <line class="zen-red-pulse" x1="614" y1="56" x2="616" y2="61" stroke="#ff6b81" stroke-width="2.25" stroke-linecap="round"/>
+          <circle class="zen-cyan-state" cx="603" cy="58.5" r="2.3" fill="#62f0ff"/>
+          <circle class="zen-red-pulse" cx="603" cy="58.5" r="2.3" fill="#ff6b81"/>
+        </g>
+      </g>
+
+      <g id="zen-chair">
+        <path d="M 898 214 C 912 178 914 138 902 106" fill="none" stroke="rgba(140, 160, 255, 0.56)" stroke-width="7.5" stroke-linecap="round"/>
+        <rect x="796" y="214" width="102" height="11" rx="5.5" fill="#131932" stroke="rgba(140, 160, 255, 0.56)" stroke-width="2"/>
+        <line x1="848" y1="225" x2="848" y2="257" class="zen-line-chair"/>
+        <path d="M 808 265 L 848 256 L 888 265" class="zen-line-chair"/>
+        <circle cx="808" cy="270" r="4" fill="#0f1428" stroke="rgba(140, 160, 255, 0.56)" stroke-width="2"/>
+        <circle cx="848" cy="270" r="4" fill="#0f1428" stroke="rgba(140, 160, 255, 0.56)" stroke-width="2"/>
+        <circle cx="888" cy="270" r="4" fill="#0f1428" stroke="rgba(140, 160, 255, 0.56)" stroke-width="2"/>
+      </g>
+
+      <g id="zen-figure">
+        <path class="zen-body-leg-back" d="M 868 204 L 784 206 Q 778 206 776 213 L 769 266 L 749 266"/>
+        <path class="zen-body-stroke" d="M 868 204 L 774 206 Q 768 206 766 213 L 758 266 L 736 266"/>
+
+        <g class="zen-upper">
+          <path class="zen-body-stroke" d="M 868 204 Q 872 164 864 126"/>
+
+          <path class="zen-spine-cyan" d="M 878 202 Q 883 163 873 124 Q 870 115 867 108"/>
+          <path class="zen-spine-red" d="M 878 202 Q 883 163 873 124 Q 870 115 867 108"/>
+
+          <g class="zen-head-grp">
+            <line x1="864" y1="126" x2="859" y2="104" stroke="#c4cdf0" stroke-width="9" stroke-linecap="round"/>
+            <circle class="zen-head-shell" cx="856" cy="86" r="19"/>
+            <line x1="843" y1="84" x2="848" y2="84" stroke="#62f0ff" stroke-width="2.5" stroke-linecap="round" class="zen-cyan-state"/>
+            <line x1="843" y1="84" x2="848" y2="84" stroke="#ff6b81" stroke-width="2.5" stroke-linecap="round" class="zen-red-pulse"/>
+          </g>
+
+          <g class="zen-arm-grp">
+            <path class="zen-body-arm" d="M 864 126 L 812 174 L 734 176"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g id="zen-led-strip">
+      <g class="zen-led-cyan-grp">
+        <rect x="0" y="264" width="1200" height="56" fill="url(#zen-led-wash-cyan)"/>
+        <rect x="0" y="306" width="1200" height="6" fill="#62f0ff" filter="url(#zen-led-glow)"/>
+        <rect x="0" y="307" width="1200" height="3" fill="#b8fbff" opacity="0.72"/>
+      </g>
+
+      <rect class="zen-shimmer" x="0" y="304" width="280" height="10" fill="url(#zen-shimmer-grad)"/>
+
+      <g class="zen-led-red-grp">
+        <rect x="0" y="260" width="1200" height="60" fill="url(#zen-led-wash-red)"/>
+        <rect x="0" y="306" width="1200" height="6" fill="#ff6b81" filter="url(#zen-led-glow)"/>
+        <rect x="0" y="307" width="1200" height="3" fill="#ffc2cc" opacity="0.75"/>
+      </g>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="21.25" fill="none" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.5"/>
+</svg>

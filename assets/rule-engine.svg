@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="re-title re-desc">
+  <title id="re-title">Rule Engine — Görsel Kural Motoru</title>
+  <desc id="re-desc">Sol tarafta Rule Engine başlığı ve Kurallar yazılmaz, çizilir alt yazısı; sağ tarafta nokta ızgaralı tuval üzerinde Sepet &gt; 1000 ve Üye: evet koşullarının VE düğümüne ve oradan İndirim uygula sonuç düğümüne bağlandığı animasyonlu akış şeması.</desc>
+  <style>
+    .re-display {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+    }
+    .re-mono {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    }
+    .re-txt-main { fill: #e9ecff; }
+    .re-txt-muted { fill: #9ba3c8; }
+
+    .re-node-box {
+      fill: #0f1428;
+      stroke: rgba(140, 160, 255, 0.34);
+      stroke-width: 1.5;
+    }
+    .re-node-mono {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 500;
+      fill: #e9ecff;
+      text-anchor: middle;
+    }
+    .re-node-title {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      fill: #e9ecff;
+      text-anchor: middle;
+    }
+    .re-op-title {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      fill: #e9ecff;
+      text-anchor: middle;
+      letter-spacing: 0.04em;
+    }
+
+    .re-conn {
+      fill: none;
+      stroke: rgba(140, 160, 255, 0.42);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+    }
+    .re-arrow {
+      fill: rgba(140, 160, 255, 0.68);
+      opacity: 1;
+    }
+    .re-port {
+      fill: #080a1c;
+      stroke-width: 2;
+      opacity: 1;
+    }
+
+    .re-token-outer {
+      fill: none;
+      stroke-width: 9.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 0.5 500;
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    .re-token-core {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 0.5 500;
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+
+    .re-cond-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 1;
+      animation: re-pop-cond 9s linear 0s infinite;
+    }
+    .re-cond-flash {
+      fill: #62f0ff;
+      fill-opacity: 0.08;
+      stroke: #62f0ff;
+      stroke-width: 2;
+      opacity: 0.82;
+      animation: re-flash-cyan 9s linear 0s infinite;
+    }
+
+    .re-ve-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 1;
+      animation: re-pop-ve 9s linear 0s infinite;
+    }
+    .re-ve-active {
+      fill: #9a86ff;
+      fill-opacity: 0.14;
+      stroke: #9a86ff;
+      stroke-width: 2.25;
+      opacity: 0.9;
+      animation: re-flash-violet 9s linear 0s infinite;
+    }
+
+    .re-res-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 1;
+      animation: re-pop-res 9s linear 0s infinite;
+    }
+    .re-res-active {
+      fill: #ffb648;
+      fill-opacity: 0.11;
+      stroke: #ffb648;
+      stroke-width: 2.25;
+      opacity: 0.95;
+      animation: re-flash-amber 9s linear 0s infinite;
+    }
+    .re-check-ring-base {
+      fill: #ffb648;
+      fill-opacity: 0.12;
+      stroke: rgba(140, 160, 255, 0.34);
+      stroke-width: 1.75;
+    }
+    .re-check-circle-on {
+      fill: #ffb648;
+      fill-opacity: 0.18;
+      stroke: #ffb648;
+      stroke-width: 2;
+      opacity: 1;
+      animation: re-flash-amber 9s linear 0s infinite;
+    }
+    .re-check-mark {
+      fill: none;
+      stroke: #ffb648;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+      opacity: 1;
+      animation: re-draw-check 9s linear 0s infinite;
+    }
+
+    .re-expand-ring {
+      fill: none;
+      stroke: #ffb648;
+      stroke-width: 2.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: re-ring-expand 9s linear 0s infinite;
+    }
+
+    .re-conn-in {
+      animation: re-draw-in 9s linear 0s infinite;
+    }
+    .re-conn-out {
+      animation: re-draw-out 9s linear 0s infinite;
+    }
+    .re-arrow-in {
+      animation: re-show-arrow-in 9s linear 0s infinite;
+    }
+    .re-arrow-out {
+      animation: re-show-arrow-out 9s linear 0s infinite;
+    }
+
+    .re-tok-in {
+      animation: re-travel-in 9s linear 0s infinite;
+    }
+    .re-tok-out {
+      animation: re-travel-out 9s linear 0s infinite;
+    }
+
+    @keyframes re-pop-cond {
+      0%   { opacity: 0; transform: scale(0.86); }
+      3%   { opacity: 0; transform: scale(0.86); }
+      8%   { opacity: 1; transform: scale(1.03); }
+      11%  { opacity: 1; transform: scale(1); }
+      86%  { opacity: 1; transform: scale(1); }
+      94%  { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 0; transform: scale(0.86); }
+    }
+    @keyframes re-pop-ve {
+      0%   { opacity: 0; transform: scale(0.86); }
+      9%   { opacity: 0; transform: scale(0.86); }
+      14%  { opacity: 1; transform: scale(1.04); }
+      17%  { opacity: 1; transform: scale(1); }
+      47%  { opacity: 1; transform: scale(1); }
+      50%  { opacity: 1; transform: scale(1.06); }
+      54%  { opacity: 1; transform: scale(1); }
+      86%  { opacity: 1; transform: scale(1); }
+      94%  { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 0; transform: scale(0.86); }
+    }
+    @keyframes re-pop-res {
+      0%   { opacity: 0; transform: scale(0.86); }
+      14%  { opacity: 0; transform: scale(0.86); }
+      19%  { opacity: 1; transform: scale(1.03); }
+      22%  { opacity: 1; transform: scale(1); }
+      63%  { opacity: 1; transform: scale(1); }
+      66%  { opacity: 1; transform: scale(1.03); }
+      70%  { opacity: 1; transform: scale(1); }
+      86%  { opacity: 1; transform: scale(1); }
+      94%  { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 0; transform: scale(0.86); }
+    }
+
+    @keyframes re-draw-in {
+      0%   { stroke-dashoffset: 100; opacity: 0; }
+      18%  { stroke-dashoffset: 100; opacity: 1; }
+      30%  { stroke-dashoffset: 0; opacity: 1; }
+      86%  { stroke-dashoffset: 0; opacity: 1; }
+      94%  { stroke-dashoffset: 0; opacity: 0; }
+      100% { stroke-dashoffset: 100; opacity: 0; }
+    }
+    @keyframes re-draw-out {
+      0%   { stroke-dashoffset: 100; opacity: 0; }
+      27%  { stroke-dashoffset: 100; opacity: 1; }
+      35%  { stroke-dashoffset: 0; opacity: 1; }
+      86%  { stroke-dashoffset: 0; opacity: 1; }
+      94%  { stroke-dashoffset: 0; opacity: 0; }
+      100% { stroke-dashoffset: 100; opacity: 0; }
+    }
+    @keyframes re-show-arrow-in {
+      0%   { opacity: 0; }
+      28%  { opacity: 0; }
+      31%  { opacity: 1; }
+      86%  { opacity: 1; }
+      94%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes re-show-arrow-out {
+      0%   { opacity: 0; }
+      33%  { opacity: 0; }
+      36%  { opacity: 1; }
+      86%  { opacity: 1; }
+      94%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes re-flash-cyan {
+      0%   { opacity: 0; }
+      34%  { opacity: 0; }
+      37%  { opacity: 1; }
+      44%  { opacity: 0.42; }
+      49%  { opacity: 0.88; }
+      86%  { opacity: 0.55; }
+      94%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes re-flash-violet {
+      0%   { opacity: 0; }
+      46%  { opacity: 0; }
+      49%  { opacity: 1; }
+      55%  { opacity: 0.55; }
+      60%  { opacity: 0.9; }
+      86%  { opacity: 0.6; }
+      94%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes re-flash-amber {
+      0%   { opacity: 0; }
+      62%  { opacity: 0; }
+      66%  { opacity: 1; }
+      86%  { opacity: 0.95; }
+      94%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes re-travel-in {
+      0%   { stroke-dashoffset: 0; opacity: 0; }
+      35%  { stroke-dashoffset: 0; opacity: 0; }
+      37%  { stroke-dashoffset: 0; opacity: 1; }
+      46.5% { stroke-dashoffset: -101; opacity: 1; }
+      48%  { stroke-dashoffset: -105.42; opacity: 0; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes re-travel-out {
+      0%   { stroke-dashoffset: 0; opacity: 0; }
+      53%  { stroke-dashoffset: 0; opacity: 0; }
+      55%  { stroke-dashoffset: 0; opacity: 1; }
+      62.5% { stroke-dashoffset: -55; opacity: 1; }
+      64%  { stroke-dashoffset: -60; opacity: 0; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes re-draw-check {
+      0%   { stroke-dashoffset: 100; opacity: 0; }
+      64%  { stroke-dashoffset: 100; opacity: 1; }
+      72%  { stroke-dashoffset: 0; opacity: 1; }
+      86%  { stroke-dashoffset: 0; opacity: 1; }
+      94%  { stroke-dashoffset: 0; opacity: 0; }
+      100% { stroke-dashoffset: 100; opacity: 0; }
+    }
+    @keyframes re-ring-expand {
+      0%   { transform: scale(1, 1); opacity: 0; }
+      63%  { transform: scale(1, 1); opacity: 0; }
+      65%  { transform: scale(1.01, 1.03); opacity: 0.78; }
+      79%  { transform: scale(1.10, 1.26); opacity: 0; }
+      100% { transform: scale(1, 1); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .re-cond-group,
+      .re-cond-flash,
+      .re-ve-group,
+      .re-ve-active,
+      .re-res-group,
+      .re-res-active,
+      .re-check-circle-on,
+      .re-check-mark,
+      .re-conn-in,
+      .re-conn-out,
+      .re-arrow-in,
+      .re-arrow-out {
+        animation: none !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .re-cond-group,
+      .re-ve-group,
+      .re-res-group,
+      .re-conn-in,
+      .re-conn-out,
+      .re-arrow-in,
+      .re-arrow-out,
+      .re-check-circle-on,
+      .re-check-mark {
+        opacity: 1 !important;
+      }
+      .re-cond-flash { opacity: 0.72 !important; }
+      .re-ve-active { opacity: 0.85 !important; }
+      .re-res-active { opacity: 0.92 !important; }
+      .re-tok-in,
+      .re-tok-out,
+      .re-expand-ring {
+        animation: none !important;
+        opacity: 0 !important;
+        display: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="re-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05060d"/>
+      <stop offset="55%" stop-color="#060814"/>
+      <stop offset="100%" stop-color="#080a1c"/>
+    </linearGradient>
+
+    <radialGradient id="re-ambient-left" cx="16%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="re-ambient-right" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#ffb648" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#080a1c" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="re-grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.95" fill="#8ca0ff" fill-opacity="0.3"/>
+    </pattern>
+
+    <radialGradient id="re-grid-fade" cx="800" cy="160" r="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="re-grid-mask">
+      <rect x="396" y="0" width="804" height="320" fill="url(#re-grid-fade)"/>
+    </mask>
+
+    <filter id="re-amber-glow" x="-16%" y="-32%" width="132%" height="164%">
+      <feGaussianBlur stdDeviation="5.5" result="re-blur"/>
+      <feMerge>
+        <feMergeNode in="re-blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="21.25" fill="url(#re-bg)" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="20.5" fill="url(#re-ambient-left)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="20.5" fill="url(#re-ambient-right)"/>
+  <rect x="396" y="1.5" width="802.5" height="317" rx="20.5" fill="url(#re-grid-dots)" mask="url(#re-grid-mask)"/>
+
+  <g fill="none" stroke="#8ca0ff" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="square">
+    <path d="M 416 36 L 416 24 L 428 24"/>
+    <path d="M 1162 24 L 1174 24 L 1174 36"/>
+    <path d="M 416 284 L 416 296 L 428 296"/>
+    <path d="M 1162 296 L 1174 296 L 1174 284"/>
+  </g>
+
+  <g id="re-copy">
+    <text x="48" y="114" class="re-display re-txt-main" font-size="36" font-weight="700" letter-spacing="0.02em">Rule Engine</text>
+
+    <line x1="48" y1="142" x2="360" y2="142" stroke="#8ca0ff" stroke-opacity="0.24" stroke-width="1.25"/>
+    <line x1="48" y1="142" x2="108" y2="142" stroke="#62f0ff" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="122" cy="142" r="2.5" fill="#9a86ff"/>
+    <circle cx="134" cy="142" r="2.5" fill="#ffb648"/>
+
+    <text x="48" y="188" class="re-display re-txt-main" font-size="22" font-weight="500" letter-spacing="0.01em">Kurallar yazılmaz,</text>
+    <text x="48" y="220" class="re-display re-txt-muted" font-size="22" font-weight="500" letter-spacing="0.01em">çizilir</text>
+  </g>
+
+  <g id="re-connectors">
+    <path class="re-conn re-conn-in" pathLength="100" d="M 660 92 L 681 92 A 10 10 0 0 1 691 102 L 691 134 A 10 10 0 0 0 701 144 L 714 144"/>
+    <path class="re-conn re-conn-in" pathLength="100" d="M 660 228 L 681 228 A 10 10 0 0 0 691 218 L 691 186 A 10 10 0 0 1 701 176 L 714 176"/>
+    <path class="re-conn re-conn-out" pathLength="100" d="M 806 160 L 857 160"/>
+
+    <polygon class="re-arrow re-arrow-in" points="722,144 712,139 712,149"/>
+    <polygon class="re-arrow re-arrow-in" points="722,176 712,171 712,181"/>
+    <polygon class="re-arrow re-arrow-out" points="866,160 856,155 856,165"/>
+  </g>
+
+  <g id="re-tokens">
+    <path class="re-token-outer re-tok-in" stroke="#62f0ff" d="M 660 92 L 681 92 A 10 10 0 0 1 691 102 L 691 134 A 10 10 0 0 0 701 144 L 722 144"/>
+    <path class="re-token-core re-tok-in" d="M 660 92 L 681 92 A 10 10 0 0 1 691 102 L 691 134 A 10 10 0 0 0 701 144 L 722 144"/>
+
+    <path class="re-token-outer re-tok-in" stroke="#62f0ff" d="M 660 228 L 681 228 A 10 10 0 0 0 691 218 L 691 186 A 10 10 0 0 1 701 176 L 722 176"/>
+    <path class="re-token-core re-tok-in" d="M 660 228 L 681 228 A 10 10 0 0 0 691 218 L 691 186 A 10 10 0 0 1 701 176 L 722 176"/>
+
+    <path class="re-token-outer re-tok-out" stroke="#9a86ff" d="M 806 160 L 866 160"/>
+    <path class="re-token-core re-tok-out" d="M 806 160 L 866 160"/>
+  </g>
+
+  <g id="re-nodes">
+    <g class="re-cond-group">
+      <rect class="re-node-box" x="436" y="54" width="224" height="76" rx="10"/>
+      <rect class="re-cond-flash" x="436" y="54" width="224" height="76" rx="10"/>
+      <rect x="524" y="53" width="48" height="2.5" rx="1.25" fill="#62f0ff"/>
+      <text class="re-node-mono" x="548" y="99">Sepet &gt; 1000</text>
+      <circle class="re-port" cx="660" cy="92" r="3.5" stroke="#62f0ff"/>
+    </g>
+
+    <g class="re-cond-group">
+      <rect class="re-node-box" x="436" y="190" width="224" height="76" rx="10"/>
+      <rect class="re-cond-flash" x="436" y="190" width="224" height="76" rx="10"/>
+      <rect x="524" y="189" width="48" height="2.5" rx="1.25" fill="#62f0ff"/>
+      <text class="re-node-mono" x="548" y="235">Üye: evet</text>
+      <circle class="re-port" cx="660" cy="228" r="3.5" stroke="#62f0ff"/>
+    </g>
+
+    <g class="re-ve-group">
+      <rect class="re-node-box" x="722" y="122" width="84" height="76" rx="14"/>
+      <rect class="re-ve-active" x="722" y="122" width="84" height="76" rx="14"/>
+      <rect x="744" y="121" width="40" height="2.5" rx="1.25" fill="#9a86ff"/>
+      <text class="re-op-title" x="764" y="168">VE</text>
+      <circle class="re-port" cx="722" cy="144" r="3.5" stroke="#62f0ff"/>
+      <circle class="re-port" cx="722" cy="176" r="3.5" stroke="#62f0ff"/>
+      <circle class="re-port" cx="806" cy="160" r="3.5" stroke="#9a86ff"/>
+    </g>
+
+    <rect class="re-expand-ring" x="866" y="108" width="288" height="104" rx="10"/>
+
+    <g class="re-res-group">
+      <rect class="re-node-box" x="866" y="108" width="288" height="104" rx="10"/>
+      <rect class="re-res-active" x="866" y="108" width="288" height="104" rx="10" filter="url(#re-amber-glow)"/>
+      <rect x="984" y="107" width="52" height="2.5" rx="1.25" fill="#ffb648"/>
+
+      <circle class="re-check-ring-base" cx="1010" cy="139" r="15"/>
+      <circle class="re-check-circle-on" cx="1010" cy="139" r="15"/>
+      <path class="re-check-mark" pathLength="100" d="M 1002 139 L 1007.5 144.5 L 1018.5 133.5"/>
+
+      <text class="re-node-title" x="1010" y="188">İndirim uygula</text>
+      <circle class="re-port" cx="866" cy="160" r="3.5" stroke="#ffb648"/>
+    </g>
+  </g>
+</svg>
