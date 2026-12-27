@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Yunus Emre Mahir — Full Stack Developer, Sistem Mimarisi</title>
+  <desc id="desc">Kod yazmadan önce sistemi çizerim. Arayüz (Next.js, React), API (Spring Boot, NestJS), Kuyruk (Kafka, Redis), İşçi (Python, Java) ve Veri (PostgreSQL) bileşenlerinden oluşan animasyonlu mimari şema.</desc>
+  <style>
+    .display {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+    }
+    .mono {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    }
+    .txt-main { fill: #e9ecff; }
+    .txt-muted { fill: #9ba3c8; }
+    .txt-cyan { fill: #62f0ff; }
+
+    .node-box {
+      fill: #0f1428;
+      stroke: rgba(140, 160, 255, 0.34);
+      stroke-width: 1.25;
+    }
+    .node-title {
+      font-family: "Tektur", "DejaVu Sans", Verdana, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      fill: #e9ecff;
+      text-anchor: middle;
+    }
+    .node-sub {
+      font-family: "Martian Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 400;
+      fill: #9ba3c8;
+      text-anchor: middle;
+    }
+
+    .conn {
+      fill: none;
+      stroke: rgba(140, 160, 255, 0.38);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+    }
+    .arrow {
+      fill: rgba(140, 160, 255, 0.62);
+      opacity: 1;
+    }
+    .port {
+      fill: #080a1c;
+      stroke-width: 1.75;
+      opacity: 1;
+    }
+    .node {
+      opacity: 1;
+    }
+    .fade {
+      opacity: 1;
+    }
+
+    .packet {
+      fill: none;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 0.6 500;
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+
+    .fade-1 { animation: fadeIn 0.50s ease-out 0.05s backwards; }
+    .fade-2 { animation: fadeIn 0.55s ease-out 0.15s backwards; }
+    .fade-3 { animation: fadeIn 0.55s ease-out 0.25s backwards; }
+    .fade-4 { animation: fadeIn 0.50s ease-out 0.40s backwards; }
+    .fade-5 { animation: fadeIn 0.55s ease-out 0.55s backwards; }
+    .fade-frame { animation: fadeIn 0.60s ease-out 0.05s backwards; }
+
+    .n-ui     { animation: fadeIn 0.45s ease-out 0.10s backwards; }
+    .n-api    { animation: fadeIn 0.45s ease-out 0.65s backwards; }
+    .n-queue  { animation: fadeIn 0.45s ease-out 1.45s backwards; }
+    .n-data   { animation: fadeIn 0.45s ease-out 1.70s backwards; }
+    .n-worker { animation: fadeIn 0.45s ease-out 2.05s backwards; }
+
+    .c-ui-api     { animation: drawLine 0.40s ease-in-out 0.40s backwards; }
+    .c-api-queue  { animation: drawLine 0.75s ease-in-out 0.95s backwards; }
+    .c-api-data   { animation: drawLine 0.65s ease-in-out 1.15s backwards; }
+    .c-queue-work { animation: drawLine 0.40s ease-in-out 1.80s backwards; }
+    .c-work-data  { animation: drawLine 0.40s ease-in-out 2.35s backwards; }
+
+    .a-ui-api     { animation: fadeIn 0.22s ease-out 0.72s backwards; }
+    .a-api-queue  { animation: fadeIn 0.22s ease-out 1.58s backwards; }
+    .a-api-data   { animation: fadeIn 0.22s ease-out 1.68s backwards; }
+    .a-queue-work { animation: fadeIn 0.22s ease-out 2.10s backwards; }
+    .a-work-data  { animation: fadeIn 0.22s ease-out 2.65s backwards; }
+
+    .p-ui-api     { animation: travel-ui-api 7.0s linear 3.20s infinite backwards; }
+    .p-api-queue  { animation: travel-api-queue 7.0s linear 4.00s infinite backwards; }
+    .p-api-data   { animation: travel-api-data 7.0s linear 4.00s infinite backwards; }
+    .p-queue-work { animation: travel-queue-work 7.0s linear 6.20s infinite backwards; }
+    .p-work-data  { animation: travel-work-data 7.0s linear 6.95s infinite backwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes drawLine {
+      from { stroke-dashoffset: 100; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes travel-ui-api {
+      0%   { stroke-dashoffset: 0; opacity: 0; }
+      2.5% { opacity: 1; }
+      11.5% { opacity: 1; }
+      14%  { stroke-dashoffset: -62; opacity: 0; }
+      100% { stroke-dashoffset: -62; opacity: 0; }
+    }
+    @keyframes travel-api-queue {
+      0%   { stroke-dashoffset: 0; opacity: 0; }
+      3%   { opacity: 1; }
+      30%  { opacity: 1; }
+      34%  { stroke-dashoffset: -327; opacity: 0; }
+      100% { stroke-dashoffset: -327; opacity: 0; }
+    }
+    @keyframes travel-api-data {
+      0%   { stroke-dashoffset: 0; opacity: 0; }
+      3%   { opacity: 1; }
+      20%  { opacity: 1; }
+      24%  { stroke-dashoffset: -187; opacity: 0; }
+      100% { stroke-dashoffset: -187; opacity: 0; }
+    }
+    @keyframes travel-queue-work {
+      0%   { stroke-dashoffset: 0; opacity: 0; }
+      2.5% { opacity: 1; }
+      10.5% { opacity: 1; }
+      13%  { stroke-dashoffset: -53; opacity: 0; }
+      100% { stroke-dashoffset: -53; opacity: 0; }
+    }
+    @keyframes travel-work-data {
+      0%   { stroke-dashoffset: 0; opacity: 0; }
+      2.5% { opacity: 1; }
+      11.5% { opacity: 1; }
+      14%  { stroke-dashoffset: -62; opacity: 0; }
+      100% { stroke-dashoffset: -62; opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade,
+      .node,
+      .conn,
+      .arrow,
+      .port {
+        animation: none !important;
+        opacity: 1 !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .packet {
+        animation: none !important;
+        opacity: 0 !important;
+        display: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05060d"/>
+      <stop offset="55%" stop-color="#060814"/>
+      <stop offset="100%" stop-color="#080a1c"/>
+    </linearGradient>
+
+    <radialGradient id="ambient-left" cx="18%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#9a86ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="ambient-right" cx="72%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#62f0ff" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#080a1c" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#8ca0ff" fill-opacity="0.28"/>
+    </pattern>
+
+    <radialGradient id="grid-fade" cx="835" cy="230" r="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="grid-mask">
+      <rect x="440" y="0" width="760" height="460" fill="url(#grid-fade)"/>
+    </mask>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="458.5" rx="21.25" fill="url(#bg)" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="20.5" fill="url(#ambient-left)"/>
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="20.5" fill="url(#ambient-right)"/>
+  <rect x="440" y="1.5" width="758.5" height="457" rx="20.5" fill="url(#grid-dots)" mask="url(#grid-mask)"/>
+
+  <g class="fade fade-frame" fill="none" stroke="#8ca0ff" stroke-opacity="0.28" stroke-width="1.25" stroke-linecap="square">
+    <path d="M 504 52 L 504 40 L 516 40"/>
+    <path d="M 1154 40 L 1166 40 L 1166 52"/>
+    <path d="M 504 408 L 504 420 L 516 420"/>
+    <path d="M 1154 420 L 1166 420 L 1166 408"/>
+  </g>
+
+  <g id="identity">
+    <text x="56" y="99" class="mono txt-muted fade fade-1" font-size="15"><tspan class="txt-cyan">mahir</tspan> (sıf.) — usta, becerikli</text>
+
+    <text x="56" y="151" class="display txt-main fade fade-2" font-size="44" font-weight="600" letter-spacing="0.04em">YUNUS EMRE</text>
+
+    <text x="52" y="261" class="display txt-main fade fade-3" font-size="84" font-weight="700" letter-spacing="0.03em">MAHİR</text>
+
+    <text x="56" y="305" class="mono txt-muted fade fade-4" font-size="15">Full Stack Developer<tspan class="txt-cyan"> · </tspan>Ankara</text>
+
+    <g class="fade fade-4">
+      <line x1="56" y1="335" x2="404" y2="335" stroke="#8ca0ff" stroke-opacity="0.22" stroke-width="1"/>
+      <line x1="56" y1="335" x2="108" y2="335" stroke="#62f0ff" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <text x="56" y="371" class="display txt-main fade fade-5" font-size="18" font-weight="500" letter-spacing="0.01em">Kod yazmadan önce sistemi çizerim.</text>
+  </g>
+
+  <g id="connectors">
+    <path class="conn c-ui-api" pathLength="100" d="M 778 96 L 841 96"/>
+    <path class="conn c-api-queue" pathLength="100" d="M 935 132 L 935 153 Q 935 163 925 163 L 662 163 Q 652 163 652 173 L 652 185"/>
+    <path class="conn c-api-data" pathLength="100" d="M 1059 132 L 1059 319"/>
+    <path class="conn c-queue-work" pathLength="100" d="M 652 266 L 652 319"/>
+    <path class="conn c-work-data" pathLength="100" d="M 778 364 L 841 364"/>
+
+    <polygon class="arrow a-ui-api" points="850,96 840,91 840,101"/>
+    <polygon class="arrow a-api-queue" points="652,194 647,184 657,184"/>
+    <polygon class="arrow a-api-data" points="1059,328 1054,318 1064,318"/>
+    <polygon class="arrow a-queue-work" points="652,328 647,318 657,318"/>
+    <polygon class="arrow a-work-data" points="850,364 840,359 840,369"/>
+  </g>
+
+  <g id="packets">
+    <path class="packet p-ui-api" stroke="#62f0ff" d="M 778 96 L 840 96"/>
+    <path class="packet p-api-queue" stroke="#9a86ff" d="M 935 132 L 935 153 Q 935 163 925 163 L 662 163 Q 652 163 652 173 L 652 184"/>
+    <path class="packet p-api-data" stroke="#62f0ff" d="M 1059 132 L 1059 319"/>
+    <path class="packet p-queue-work" stroke="#ffb648" d="M 652 266 L 652 319"/>
+    <path class="packet p-work-data" stroke="#ffb648" d="M 778 364 L 840 364"/>
+  </g>
+
+  <g id="nodes">
+    <g class="node n-ui">
+      <rect class="node-box" x="526" y="60" width="252" height="72" rx="10"/>
+      <rect x="628" y="59" width="48" height="2.5" rx="1.25" fill="#62f0ff"/>
+      <text class="node-title" x="652" y="90">Arayüz</text>
+      <text class="node-sub" x="652" y="115">Next.js · React</text>
+      <circle class="port" cx="778" cy="96" r="3" stroke="#62f0ff"/>
+    </g>
+
+    <g class="node n-api">
+      <rect class="node-box" x="850" y="60" width="294" height="72" rx="10"/>
+      <rect x="973" y="59" width="48" height="2.5" rx="1.25" fill="#62f0ff"/>
+      <text class="node-title" x="997" y="90">API</text>
+      <text class="node-sub" x="997" y="115">Spring Boot · NestJS</text>
+      <circle class="port" cx="935" cy="132" r="3" stroke="#9a86ff"/>
+      <circle class="port" cx="1059" cy="132" r="3" stroke="#62f0ff"/>
+    </g>
+
+    <g class="node n-queue">
+      <rect class="node-box" x="526" y="194" width="252" height="72" rx="10"/>
+      <rect x="628" y="193" width="48" height="2.5" rx="1.25" fill="#9a86ff"/>
+      <text class="node-title" x="652" y="224">Kuyruk</text>
+      <text class="node-sub" x="652" y="249">Kafka · Redis</text>
+      <circle class="port" cx="652" cy="266" r="3" stroke="#ffb648"/>
+    </g>
+
+    <g class="node n-worker">
+      <rect class="node-box" x="526" y="328" width="252" height="72" rx="10"/>
+      <rect x="628" y="327" width="48" height="2.5" rx="1.25" fill="#ffb648"/>
+      <text class="node-title" x="652" y="358">İşçi</text>
+      <text class="node-sub" x="652" y="383">Python · Java</text>
+      <circle class="port" cx="778" cy="364" r="3" stroke="#ffb648"/>
+    </g>
+
+    <g class="node n-data">
+      <rect class="node-box" x="850" y="328" width="294" height="72" rx="10"/>
+      <rect x="973" y="327" width="48" height="2.5" rx="1.25" fill="#62f0ff"/>
+      <text class="node-title" x="997" y="358">Veri</text>
+      <text class="node-sub" x="997" y="383">PostgreSQL</text>
+    </g>
+  </g>
+</svg>
