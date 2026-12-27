@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="title desc">
   <title id="title">Katkı şehri</title>
-  <desc id="desc">Son 1 yılda toplam 1170 katkı. En uzun seri 11 gün, en yoğun gün 23 Ekim (44 katkı). Her bina bir günü temsil eder.</desc>
+  <desc id="desc">Son 1 yılda toplam 1171 katkı. En uzun seri 11 gün, en yoğun gün 23 Ekim (44 katkı). Her bina bir günü temsil eder.</desc>
   <style>
     .display { font-family: "Tektur","DejaVu Sans",Verdana,sans-serif; }
     .mono { font-family: "Martian Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace; }
@@ -214,9 +214,9 @@
   <g id="city">
     <g class="w w52">
     <g class="b">
-    <polygon class="l1l" points="879.1,118 888.4,124.7 888.4,148.2 879.1,141.5"/>
-    <polygon class="l1r" points="888.4,124.7 900.5,121.3 900.5,144.8 888.4,148.2"/>
-    <polygon class="l1t" points="891.2,114.5 900.5,121.3 888.4,124.7 879.1,118"/>
+    <polygon class="l1l" points="879.1,114.3 888.4,121.1 888.4,148.2 879.1,141.5"/>
+    <polygon class="l1r" points="888.4,121.1 900.5,117.6 900.5,144.8 888.4,148.2"/>
+    <polygon class="l1t" points="891.2,110.9 900.5,117.6 888.4,121.1 879.1,114.3"/>
     </g>
     </g>
     <g class="w w51">
@@ -367,11 +367,15 @@
     <polygon class="t0" points="755.3,177 764.6,183.7 752.5,187.2 743.3,180.4"/>
     <polygon class="t0" points="766.9,185.4 776.2,192.2 764.1,195.6 754.8,188.9"/>
     <polygon class="t0" points="778.5,193.9 787.7,200.6 775.7,204.1 766.4,197.3"/>
-    <polygon class="t0" points="790.1,202.3 799.3,209.1 787.2,212.5 778,205.8"/>
     <g class="b">
-    <polygon class="l1l" points="789.6,169.2 798.8,176 798.8,221 789.6,214.2"/>
-    <polygon class="l1r" points="798.8,176 810.9,172.5 810.9,217.5 798.8,221"/>
-    <polygon class="l1t" points="801.6,165.8 810.9,172.5 798.8,176 789.6,169.2"/>
+    <polygon class="l1l" points="778,192.2 787.2,199 787.2,212.5 778,205.8"/>
+    <polygon class="l1r" points="787.2,199 799.3,195.5 799.3,209.1 787.2,212.5"/>
+    <polygon class="l1t" points="790.1,188.7 799.3,195.5 787.2,199 778,192.2"/>
+    </g>
+    <g class="b">
+    <polygon class="l1l" points="789.6,171.3 798.8,178.1 798.8,221 789.6,214.2"/>
+    <polygon class="l1r" points="798.8,178.1 810.9,174.6 810.9,217.5 798.8,221"/>
+    <polygon class="l1t" points="801.6,167.9 810.9,174.6 798.8,178.1 789.6,171.3"/>
     </g>
     <polygon class="t0" points="813.2,219.2 822.5,226 810.4,229.4 801.1,222.7"/>
     <g class="b">
@@ -1232,7 +1236,7 @@
     <line x1="56" y1="136" x2="112" y2="136" class="rule-accent"/>
   </g>
   <g id="stats" class="fade">
-    <text x="1146" y="246" class="stat-total">1170</text>
+    <text x="1146" y="246" class="stat-total">1171</text>
     <text x="1146" y="272" class="stat-label">katkı · son 1 yıl</text>
     <text x="1146" y="318" class="stat-val">11 gün</text>
     <text x="1146" y="344" class="stat-label">en uzun seri</text>
