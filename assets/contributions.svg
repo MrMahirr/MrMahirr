@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="title desc">
   <title id="title">Katkı şehri</title>
-  <desc id="desc">Son 1 yılda toplam 1171 katkı. En uzun seri 11 gün, en yoğun gün 23 Ekim (44 katkı). Her bina bir günü temsil eder.</desc>
+  <desc id="desc">Son 1 yılda toplam 1169 katkı. En uzun seri 11 gün, en yoğun gün 23 Ekim (44 katkı). Her bina bir günü temsil eder.</desc>
   <style>
     .display { font-family: "Tektur","DejaVu Sans",Verdana,sans-serif; }
     .mono { font-family: "Martian Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace; }
@@ -218,6 +218,7 @@
     <polygon class="l1r" points="888.4,121.1 900.5,117.6 900.5,144.8 888.4,148.2"/>
     <polygon class="l1t" points="891.2,110.9 900.5,117.6 888.4,121.1 879.1,114.3"/>
     </g>
+    <polygon class="t0" points="902.8,146.5 912,153.2 900,156.7 890.7,149.9"/>
     </g>
     <g class="w w51">
     <polygon class="t0" points="876.1,142.3 885.4,149.1 873.3,152.6 864,145.8"/>
@@ -1236,7 +1237,7 @@
     <line x1="56" y1="136" x2="112" y2="136" class="rule-accent"/>
   </g>
   <g id="stats" class="fade">
-    <text x="1146" y="246" class="stat-total">1171</text>
+    <text x="1146" y="246" class="stat-total">1169</text>
     <text x="1146" y="272" class="stat-label">katkı · son 1 yıl</text>
     <text x="1146" y="318" class="stat-val">11 gün</text>
     <text x="1146" y="344" class="stat-label">en uzun seri</text>
